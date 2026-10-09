@@ -29,3 +29,34 @@
 -keepclasseswithmembers class * {
     @kotlinx.serialization.Serializable <fields>;
 }
+
+# ============================================================================
+# Deep Code Obfuscation, Anti-Reverse Engineering & Hardened Protection
+# ============================================================================
+
+# Multi-pass aggressive optimization & member inlining
+-optimizationpasses 5
+-allowaccessmodification
+-mergeinterfacesaggressively
+
+# Package Flattening & Repackaging (collapses package architecture into obscure internal namespace)
+-repackageclasses 'com.click.internal'
+-flattenpackagehierarchy 'com.click.internal'
+
+# Overload method names aggressively to thwart decompilers (JADX, CFR, Fernflower)
+-overloadaggressively
+-useuniqueclassmembernames
+
+# Strip source files, line numbers, variable tables, parameter metadata
+-renamesourcefileattribute ""
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keepattributes !SourceFile,!LineNumberTable,!LocalVariableTable,!LocalVariableTypeTable,!MethodParameters
+
+# Strip all Android log traces from release bytecode
+-assumenosideeffects class android.util.Log {
+    public static *** d(...);
+    public static *** v(...);
+    public static *** i(...);
+    public static *** w(...);
+}
+

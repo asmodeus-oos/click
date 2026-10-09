@@ -50,6 +50,7 @@ import com.click.icon.ClickIcon
 import com.click.icon.SolarIcons
 import com.click.ui.components.ButtonInButton
 import com.click.ui.components.ClickDiscButton
+import com.click.ui.components.ClickSlider
 import com.click.ui.components.DayCircles
 import com.click.ui.components.TactileCard
 import com.click.ui.components.TactileCardVariant
@@ -1010,10 +1011,8 @@ fun BedtimeScreen(
 }
 
 /**
- * Continuous Tactile Scrubber & Slider.
- *
- * Implements debossed recessed track, active glowing gradient fill,
- * raised tactile thumb disc with specular rim lighting, and haptic detents.
+ * Continuous Tactile Capsule Slider.
+ * Aligned with Snooze Length slider across the entire app.
  */
 @Composable
 private fun TactileSlider(
@@ -1024,99 +1023,13 @@ private fun TactileSlider(
     activeColor: Color = ClickColors.accent,
     step: Float? = null,
 ) {
-    val haptics = LocalHapticFeedback.current
-    var widthPx by remember { mutableFloatStateOf(1f) }
-    var isDragging by remember { mutableStateOf(false) }
-    var lastHapticStep by remember { mutableFloatStateOf(-1f) }
-
-    val fraction = ((value - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
-
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(36.dp)
-            .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
-            .pointerInput(range, step) {
-                detectTapGestures { offset ->
-                    val frac = (offset.x / widthPx).coerceIn(0f, 1f)
-                    var rawVal = range.start + frac * (range.endInclusive - range.start)
-                    if (step != null && step > 0f) {
-                        rawVal = (rawVal / step).roundToInt() * step
-                    }
-                    ClickFx.perform(haptics, Click.Feedback.SNAP)
-                    onValueChange(rawVal.coerceIn(range.start, range.endInclusive))
-                }
-            }
-            .pointerInput(range, step) {
-                detectDragGestures(
-                    onDragStart = { isDragging = true },
-                    onDragEnd = { isDragging = false },
-                    onDragCancel = { isDragging = false },
-                    onDrag = { change, _ ->
-                        change.consume()
-                        val frac = (change.position.x / widthPx).coerceIn(0f, 1f)
-                        var rawVal = range.start + frac * (range.endInclusive - range.start)
-                        if (step != null && step > 0f) {
-                            rawVal = (rawVal / step).roundToInt() * step
-                            if (rawVal != lastHapticStep) {
-                                ClickFx.perform(haptics, Click.Feedback.SNAP)
-                                lastHapticStep = rawVal
-                            }
-                        }
-                        onValueChange(rawVal.coerceIn(range.start, range.endInclusive))
-                    },
-                )
-            },
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        // Debossed recessed channel track
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(10.dp)
-                .clip(CircleShape)
-                .background(ClickColors.surfaceRecessed)
-                .border(1.dp, ClickColors.hairline, CircleShape),
-        )
-
-        // Active glowing fill
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(fraction)
-                .height(10.dp)
-                .clip(CircleShape)
-                .background(
-                    Brush.horizontalGradient(
-                        listOf(activeColor.copy(alpha = 0.70f), activeColor),
-                    ),
-                ),
-        )
-
-        // Raised tactile thumb disc with specular rim highlight
-        val thumbOffset = with(LocalDensity.current) {
-            (fraction * (widthPx - 28.dp.toPx())).coerceAtLeast(0f).toDp()
-        }
-        Box(
-            modifier = Modifier
-                .padding(start = thumbOffset)
-                .size(28.dp)
-                .clip(CircleShape)
-                .background(if (ClickColors.isDark) Color(0xFF282C40) else Color.White)
-                .border(
-                    width = 2.dp,
-                    brush = Brush.verticalGradient(
-                        listOf(Color.White.copy(alpha = 0.7f), activeColor),
-                    ),
-                    shape = CircleShape,
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(activeColor),
-            )
-        }
-    }
+    ClickSlider(
+        value = value,
+        range = range,
+        onValueChange = onValueChange,
+        modifier = modifier,
+        step = step,
+        accentColor = activeColor,
+    )
 }
+

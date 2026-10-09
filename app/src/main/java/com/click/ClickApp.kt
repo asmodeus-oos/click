@@ -9,6 +9,9 @@ import dagger.hilt.android.HiltAndroidApp
 class ClickApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Multi-level hardware & cryptographic anti-tamper integrity guard (Phase 1)
+        com.click.security.AppSecurityGuard.verifyPhase(this, 1)
+
         // Seed feedback kill-switches and theme mode before any UI exists
         com.click.ui.theme.ThemePrefs.getThemeMode(this)
         FxPrefs.syncAll(this)

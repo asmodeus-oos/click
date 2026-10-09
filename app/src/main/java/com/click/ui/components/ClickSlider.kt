@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -60,12 +61,50 @@ import kotlin.math.roundToInt
  * - Direct tap anywhere to seek + smooth drag tracking.
  * - Haptic TICK along travel and SNAP at boundaries.
  */
+/**
+ * Ranged overload for ClickSlider (e.g. 4h..12h or 5m..60m with discrete step detents).
+ */
+@Composable
+fun ClickSlider(
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    onValueChange: (Float) -> Unit,
+    modifier: Modifier = Modifier,
+    step: Float? = null,
+    onCommit: () -> Unit = {},
+    label: String = "",
+    valueText: String? = null,
+    accentColor: Color? = null,
+    enabled: Boolean = true,
+) {
+    val fraction = if (range.endInclusive > range.start) {
+        ((value - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
+    } else 0f
+
+    ClickSlider(
+        value = fraction,
+        onValueChange = { frac ->
+            var raw = range.start + frac * (range.endInclusive - range.start)
+            if (step != null && step > 0f) {
+                raw = (raw / step).roundToInt() * step
+            }
+            onValueChange(raw.coerceIn(range.start, range.endInclusive))
+        },
+        onCommit = onCommit,
+        label = label,
+        modifier = modifier,
+        enabled = enabled,
+        valueText = valueText,
+        accentColor = accentColor,
+    )
+}
+
 @Composable
 fun ClickSlider(
     value: Float, // 0..1
     onValueChange: (Float) -> Unit,
-    onCommit: () -> Unit,
-    label: String,
+    onCommit: () -> Unit = {},
+    label: String = "",
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     valueText: String? = null,
@@ -85,32 +124,44 @@ fun ClickSlider(
     var isDragging by remember { mutableStateOf(false) }
     var internalDragValue by remember { mutableFloatStateOf(value) }
 
+    LaunchedEffect(value) {
+        if (!isDragging) {
+            internalDragValue = value
+        }
+    }
+
     val displayValue = if (isDragging) internalDragValue else value.coerceIn(0f, 1f)
     val effectiveAccent = accentColor ?: palette.accent
 
     Column(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            ClickText(
-                text = label.uppercase(),
-                type = Click.Typography.captionUpper,
-                color = palette.textSecondary,
-                modifier = Modifier.weight(1f),
-            )
-            if (valueText != null) {
-                BasicText(
-                    text = valueText,
-                    style = TextStyle(
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        fontFamily = SwitzerFamily,
-                        color = effectiveAccent,
-                    ),
-                )
+        if (label.isNotEmpty() || valueText != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (label.isNotEmpty()) {
+                    ClickText(
+                        text = label.uppercase(),
+                        type = Click.Typography.captionUpper,
+                        color = palette.textSecondary,
+                        modifier = Modifier.weight(1f),
+                    )
+                } else {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+                if (valueText != null) {
+                    BasicText(
+                        text = valueText,
+                        style = TextStyle(
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            fontFamily = SwitzerFamily,
+                            color = effectiveAccent,
+                        ),
+                    )
+                }
             }
         }
 

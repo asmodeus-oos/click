@@ -1207,44 +1207,37 @@ fun SettingsScreen(
                         }
                     }
 
-                    // 2. Lead Architect & Master Craftsman Spotlight (Redesigned from scratch)
+                    // 2. Lead Architect & Master Craftsman Spotlight (Pinterest Style & Breathable)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(Click.Radius.card))
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        ClickColors.surfaceRecessed,
-                                        ClickColors.surfaceRecessed.copy(alpha = 0.65f),
-                                    ),
-                                ),
-                            )
+                            .background(ClickColors.surfaceCard)
                             .border(
                                 width = 1.dp,
                                 brush = Brush.verticalGradient(
                                     listOf(
-                                        ClickColors.accent.copy(alpha = 0.35f),
-                                        Color.Transparent,
+                                        if (ClickColors.isDark) Color.White.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.85f),
+                                        ClickColors.hairline,
                                     ),
                                 ),
                                 shape = RoundedCornerShape(Click.Radius.card),
                             )
-                            .padding(18.dp),
+                            .padding(20.dp),
                     ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                            // Header Row: Monogram Seal + Title + Clickable Handle
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            // Header Row: Monogram Seal + Title + Profile Pill
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
                             ) {
                                 // Horological Craftsman Seal
                                 Box(
                                     modifier = Modifier
-                                        .size(46.dp)
+                                        .size(50.dp)
                                         .clip(CircleShape)
-                                        .background(ClickColors.surface)
+                                        .background(ClickColors.surfaceRecessed)
                                         .border(
                                             width = 1.5.dp,
                                             brush = Brush.sweepGradient(
@@ -1260,7 +1253,7 @@ fun SettingsScreen(
                                 ) {
                                     ClickText(
                                         text = "ME",
-                                        type = Click.Typography.headline.copy(size = 18.sp),
+                                        type = Click.Typography.headline.copy(size = 19.sp),
                                         color = ClickColors.accent,
                                         fontFamily = SwitzerFamily,
                                     )
@@ -1268,7 +1261,7 @@ fun SettingsScreen(
 
                                 Column(
                                     modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                    verticalArrangement = Arrangement.spacedBy(3.dp),
                                 ) {
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Box(
@@ -1280,49 +1273,44 @@ fun SettingsScreen(
                                         Spacer(Modifier.width(6.dp))
                                         ClickText(
                                             text = "LEAD ARCHITECT & CRAFTSMAN",
-                                            type = Click.Typography.captionUpper.copy(size = 9.5.sp),
+                                            type = Click.Typography.captionUpper.copy(size = 9.sp),
                                             color = ClickColors.accent,
                                         )
                                     }
                                     ClickText(
                                         text = "Dr. Mohamed Elsayed",
-                                        type = Click.Typography.sectionTitle.copy(size = 17.sp),
+                                        type = Click.Typography.sectionTitle.copy(size = 17.5.sp),
                                         color = ClickColors.text,
                                         isHeading = true,
                                     )
                                 }
 
-                                // Interactive GitHub Profile Pill
+                                // Craftsman Identifier Badge
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(Click.Radius.pill))
-                                        .background(ClickColors.surface)
+                                        .background(ClickColors.surfaceRecessed)
                                         .border(1.dp, ClickColors.hairline, RoundedCornerShape(Click.Radius.pill))
-                                        .clickable {
-                                            ClickFx.perform(haptics, Click.Feedback.SNAP)
-                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/asmodeus-oos"))
-                                            context.startActivity(intent)
-                                        }
                                         .padding(horizontal = 10.dp, vertical = 6.dp),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     ClickText(
                                         text = "@asmodeus-oos",
-                                        type = Click.Typography.captionUpper.copy(size = 10.sp),
+                                        type = Click.Typography.captionUpper.copy(size = 9.5.sp),
                                         fontFamily = GeistMonoFamily,
                                         color = ClickColors.textSecondary,
                                     )
                                 }
                             }
 
-                            // Horological Philosophy Statement
+                            // Summarized Craftsman Philosophy Statement
                             ClickText(
                                 text = "Conceived and hand-engineered with bespoke tactile physics, deterministic chronometry, zero analytics or telemetry, and uncompromised Jetpack Compose Foundation primitives.",
                                 type = Click.Typography.body.copy(size = 12.5.sp),
                                 color = ClickColors.textSecondary,
                             )
 
-                            // Horological Engineering Badges
+                            // Summarized Trait Bento Badges
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1332,9 +1320,9 @@ fun SettingsScreen(
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(Click.Radius.pill))
-                                            .background(ClickColors.surface)
+                                            .background(ClickColors.surfaceRecessed)
                                             .border(1.dp, ClickColors.hairline, RoundedCornerShape(Click.Radius.pill))
-                                            .padding(horizontal = 9.dp, vertical = 4.dp),
+                                            .padding(horizontal = 10.dp, vertical = 5.dp),
                                     ) {
                                         ClickText(
                                             text = badge,
@@ -1343,43 +1331,6 @@ fun SettingsScreen(
                                         )
                                     }
                                 }
-                            }
-
-                            // Interactive GitHub Repository Action Card
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(Click.Radius.compact))
-                                    .background(ClickColors.surface)
-                                    .border(1.dp, ClickColors.hairline, RoundedCornerShape(Click.Radius.compact))
-                                    .clickable {
-                                        ClickFx.perform(haptics, Click.Feedback.SNAP)
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/asmodeus-oos/click"))
-                                        context.startActivity(intent)
-                                    }
-                                    .padding(horizontal = 14.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    ClickText(
-                                        text = "OPEN SOURCE REPOSITORY",
-                                        type = Click.Typography.captionUpper.copy(size = 9.sp),
-                                        color = ClickColors.textTertiary,
-                                    )
-                                    ClickText(
-                                        text = "github.com/asmodeus-oos/click",
-                                        type = Click.Typography.body.copy(size = 13.sp),
-                                        fontFamily = GeistMonoFamily,
-                                        color = ClickColors.accent,
-                                    )
-                                }
-                                ClickIcon(
-                                    imageVector = SolarIcons.ChevronRight,
-                                    contentDescription = "Open repository",
-                                    size = 16.dp,
-                                    tint = ClickColors.textMuted,
-                                )
                             }
                         }
                     }
@@ -1510,17 +1461,28 @@ private fun HueColorSlider(
     }
 
     val density = LocalDensity.current
-    val thumbSizeDp = 28.dp
+    val capsuleHeight = 44.dp
+    val capsuleShape = RoundedCornerShape(22.dp)
+    val thumbSizeDp = 30.dp
     val thumbSizePx = with(density) { thumbSizeDp.toPx() }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(34.dp)
+            .height(capsuleHeight)
             .onSizeChanged { widthPx = it.width.toFloat().coerceAtLeast(1f) }
-            .clip(RoundedCornerShape(Click.Radius.pill))
+            .clip(capsuleShape)
             .background(rainbowBrush)
-            .border(1.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(Click.Radius.pill))
+            .border(
+                width = 1.dp,
+                brush = Brush.verticalGradient(
+                    listOf(
+                        Color.White.copy(alpha = 0.50f),
+                        Color.Transparent,
+                    ),
+                ),
+                shape = capsuleShape,
+            )
             .pointerInput(Unit) {
                 detectTapGestures { offset ->
                     val usableWidth = (widthPx - thumbSizePx).coerceAtLeast(1f)
