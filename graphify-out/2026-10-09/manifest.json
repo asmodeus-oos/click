@@ -6,10 +6,10 @@
     "semantic_hash": "e118986f9ff8de9cd50f476bf69440ee"
   },
   "app/build.gradle.kts": {
-    "mtime": 1791312453.7665436,
-    "seen": 1791542558.6802907,
-    "ast_hash": "35e2b04d51db0bf60a111baaf01930d8",
-    "semantic_hash": "35e2b04d51db0bf60a111baaf01930d8"
+    "mtime": 1791557122.722518,
+    "seen": 1791558297.5372138,
+    "ast_hash": "d441883d7b18f26dbf31dc015813982c",
+    "semantic_hash": ""
   },
   "app/schemas/com.click.data.db.ClickDatabase/1.json": {
     "mtime": 1791252849.8509064,
@@ -522,9 +522,9 @@
     "semantic_hash": "32d264757007d55faa65f26c207843c6"
   },
   "app/src/main/java/com/click/ui/settings/SettingsScreen.kt": {
-    "mtime": 1791550352.7978957,
-    "seen": 1791550821.8890204,
-    "ast_hash": "b9a2088f43938a38ab701bc6f9a66f7a",
+    "mtime": 1791557711.742417,
+    "seen": 1791558297.5375822,
+    "ast_hash": "dbaafbe7153b7436f953ec15459bfb3c",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/ui/settings/SettingsViewModel.kt": {
@@ -761,42 +761,6 @@
     "ast_hash": "7170194044b4abf9373ec1708a01ab45",
     "semantic_hash": "7170194044b4abf9373ec1708a01ab45"
   },
-  "loud.mp3": {
-    "mtime": 1791324845.167131,
-    "seen": 1791542558.6806705,
-    "ast_hash": "7170194044b4abf9373ec1708a01ab45",
-    "semantic_hash": "7170194044b4abf9373ec1708a01ab45"
-  },
-  "ui-design/pinterest_798263102752314787.mp4": {
-    "mtime": 1791292231.3839698,
-    "seen": 1791542558.6806734,
-    "ast_hash": "191205d9c4bccd389778f92ebc6db33a",
-    "semantic_hash": "191205d9c4bccd389778f92ebc6db33a"
-  },
-  "ui-design/pinterest_798263102753152070_5484033828051812147.f267.mp4": {
-    "mtime": 1791292261.2898524,
-    "seen": 1791542558.680676,
-    "ast_hash": "15339607d26c95ad821f2299c49555e1",
-    "semantic_hash": "15339607d26c95ad821f2299c49555e1"
-  },
-  "ui-design/pinterest_798263102753152070_5484033828051812147.faudio1-1.mp4": {
-    "mtime": 1791292261.9690895,
-    "seen": 1791542558.6806788,
-    "ast_hash": "ebf93c336f81ad5385167844a5da4a63",
-    "semantic_hash": "ebf93c336f81ad5385167844a5da4a63"
-  },
-  "ui-design/pinterest_798263102753244157_5512455728035603963.f692.mp4": {
-    "mtime": 1791292274.8655236,
-    "seen": 1791542558.6806817,
-    "ast_hash": "6568f72fe7217430e93a38bf6c008c38",
-    "semantic_hash": "6568f72fe7217430e93a38bf6c008c38"
-  },
-  "ui-design/pinterest_798263102753244157_5512455728035603963.faudio-1.mp4": {
-    "mtime": 1791292275.394689,
-    "seen": 1791542558.680685,
-    "ast_hash": "1a9f0a4d76ce111ff6c014ff6e1a4572",
-    "semantic_hash": "1a9f0a4d76ce111ff6c014ff6e1a4572"
-  },
   "app/src/main/java/com/click/bedtime/BedtimeMath.kt": {
     "mtime": 1791543253.7870727,
     "seen": 1791544468.462401,
@@ -858,9 +822,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1791252936.931611,
-    "seen": 1791544468.46273,
-    "ast_hash": "ec6a4f52391d2eb8cc1c5c01fecb38c4",
+    "mtime": 1791557519.331955,
+    "seen": 1791558297.5377522,
+    "ast_hash": "3958b38da80cdfc8ce08fd20e8184136",
     "semantic_hash": ""
   },
   "app/src/main/baselineProfiles/baseline-prof.txt": {
@@ -1326,9 +1290,9 @@
     "semantic_hash": ""
   },
   "scripts/package_release_artifacts.ps1": {
-    "mtime": 1791547209.539932,
-    "seen": 1791547258.49516,
-    "ast_hash": "91351b9b05a35d3a7a62d20f6e773c30",
+    "mtime": 1791557136.0648282,
+    "seen": 1791558297.5377321,
+    "ast_hash": "c6e59d5f2303698124c7f8686c7d6ff8",
     "semantic_hash": ""
   }
 }

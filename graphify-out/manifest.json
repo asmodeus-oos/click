@@ -1294,5 +1294,11 @@
     "seen": 1791558297.5377321,
     "ast_hash": "c6e59d5f2303698124c7f8686c7d6ff8",
     "semantic_hash": ""
+  },
+  "scripts/RELEASE_NOTES_v1.0.0.md": {
+    "mtime": 1791558559.4008512,
+    "seen": 1791558667.1216443,
+    "ast_hash": "a48b6a7bc056e90c5952f82120103471",
+    "semantic_hash": ""
   }
 }
