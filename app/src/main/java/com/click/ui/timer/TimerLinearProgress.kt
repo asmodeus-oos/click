@@ -1,13 +1,10 @@
 package com.click.ui.timer
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -16,10 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.click.ui.theme.Click
 import com.click.ui.theme.ClickColors
-import com.click.ui.theme.LocalReducedMotion
-import com.click.ui.theme.floatSpec
 
 /**
  * Custom tactile linear progress bar (Phase 6).
@@ -39,20 +33,7 @@ fun TimerLinearProgress(
     showHeadPip: Boolean = true,
 ) {
     val isDark = ClickColors.isDark
-    val reduced = LocalReducedMotion.current
-    val fill = remember { Animatable(progress.coerceIn(0f, 1f)) }
-
-    LaunchedEffect(progress) {
-        val target = progress.coerceIn(0f, 1f)
-        if (reduced) {
-            fill.snapTo(target)
-        } else {
-            fill.animateTo(
-                target,
-                animationSpec = Click.Motion.uiDefault.floatSpec(),
-            )
-        }
-    }
+    val fillProgress = progress.coerceIn(0f, 1f)
 
     val density = LocalDensity.current
     val heightPx = with(density) { height.toPx() }
@@ -77,7 +58,7 @@ fun TimerLinearProgress(
             )
 
             // 2. Active Progress Fill
-            val fillWidth = (w * fill.value).coerceIn(0f, w)
+            val fillWidth = (w * fillProgress).coerceIn(0f, w)
             if (fillWidth > 0f) {
                 // Ambient glow behind the fill
                 drawRoundRect(

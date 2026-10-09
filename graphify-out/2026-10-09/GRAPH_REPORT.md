@@ -1,72 +1,70 @@
 # Graph Report - Click  (2026-10-09)
 
 ## Corpus Check
-- 140 files · ~954,594 words
+- 141 files · ~955,194 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .xml 15, .ttf 8, (none) 3)
 
 ## Summary
-- 1586 nodes · 4893 edges · 80 communities (38 shown, 42 thin omitted)
+- 1602 nodes · 4926 edges · 92 communities (38 shown, 54 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 64 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `163bdc97`
+- Built from commit: `6f604cb3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- SettingsScreen.kt
+- FiringActivity.kt
 - LiquidIndicator.kt
 - SettingsRepository
 - ClickTheme.kt
-- launch
-- GlassDemo
+- SettingsViewModel
+- GlassDemoActivity.kt
 - ZoneEntity
-- AlarmScreen
+- TactileSleepChronoDial.kt
 - ClickToneEngine
-- ClickText
+- AlarmDetailScreen.kt
 - AlarmEntity
 - BedtimeRepository
-- rememberAppLocale
+- ClickIcon
 - SettingsComponents.kt
 - BedtimeViewModel
 - AlarmDetailContent
 - AlarmService.kt
 - DataBackupManager.kt
-- TactileFab
+- TimerScreen.kt
 - AlarmScheduler
 - ThemePrefs
 - RingtoneHelper.kt
-- ClickDatabase
-- GlassBackdrop.kt
+- StopwatchViewModel.kt
+- Offset
 - NavPager.kt
-- Feedback
+- SettingsScreen.kt
 - Click Tactile & Liquid Glass Design System
 - AlarmDao
 - TimerEntity
 - Pinterest Reference Visual Catalog & Design Analysis
 - 🌟 What's New in v1.0.0
-- Immediate Row Drag & Gesture Handling
-- GlassStyle
+- SwipeDismissRow.kt
+- Click
 - ClickTab
 - TimerScheduler
-- ButtonInButton
+- ButtonKind
 - TimerViewModel
-- AnalogFace.kt
-- ClickNavHost.kt
+- ClockScreen.kt
 - TimerNotifier
-- TimerViewModel.kt
+- launch
 - Tooling Configuration & Node Dependencies
 - AlarmReceiver.kt
-- Test
-- StopwatchScreen
+- NextFireTest.kt
+- ClickDatabase
 - Physical Instrumentation & Tactile Demo
-- NextFire
+- .nextFireMillis
 - Test
 - .parse
 - validateThemeMode
-- ClickIcon
 - Click ⏱️ — Precision Horology & Tactile Chronometry
 - Solar Icons Generation Scripts
 - TimerReceiver.kt
@@ -74,22 +72,30 @@
 - ClickDestination
 - .remaining
 - Tactile Glass Card & Bento Surfaces
-- TimerActionReceiver.kt
-- AlarmEngineTest
-- GlassStyleTest.kt
-- Test
-- DataBackupManager
+- PermissionsCenterScreen.kt
+- .isBundledUri
+- PrimitivesTest.kt
+- TabGlyphs.kt
+- AlarmScreen
 - .assertTrue
 - MainActivity.kt
 - NavMathTest
 - LiquidGlass.kt
-- Motion
-- RimUniforms
-- com.click.glass — Liquid Glass engine (written in-house, Phase 2)
-- ClickField
-- ClockPageTest
-- WheelPicker
-- .getToneByUri
+- NotificationManager
+- .perform
+- DotMatrix.kt
+- ReorderableColumn.kt
+- ClickText.kt
+- ZoneFormat
+- NextFire
+- AppSecurityGuard
+- WheelPicker.kt
+- GlassStyleTest.kt
+- ClickTextTest.kt
+- ClickNavHost
+- TimerRing.kt
+- TimerLinearProgress.kt
+- NavBar
 
 ## God Nodes (most connected - your core abstractions)
 1. `ClickText()` - 80 edges
@@ -112,89 +118,81 @@
   app/src/main/java/com/click/glass/README.md → app/src/main/java/com/click/glass/LiquidGlass.kt
 - `Architecture (verified against Compose 1.12.1 artifacts)` --references--> `GlassDemoActivity`  [INFERRED]
   app/src/main/java/com/click/glass/README.md → app/src/debug/java/com/click/debug/GlassDemoActivity.kt
-- `GlassDemo()` --calls--> `rememberGlassBackdrop()`  [INFERRED]
-  app/src/main/java/com/click/glass/GlassDemo.kt → app/src/main/java/com/click/glass/GlassBackdrop.kt
+- `GlassDemo()` --calls--> `GlassAtmosphereField()`  [INFERRED]
+  app/src/main/java/com/click/glass/GlassDemo.kt → app/src/main/java/com/click/glass/LiquidGlass.kt
 
 ## Import Cycles
 - None detected.
 
-## Communities (80 total, 42 thin omitted)
-
-### Community 0 - "SettingsScreen.kt"
-Cohesion: 0.05
-Nodes (30): SolarIcons, clickPressable(), PrecomputedTick, TactileCard(), TactileCardVariant, Hero, Recessed, Standard (+22 more)
+## Communities (92 total, 54 thin omitted)
 
 ### Community 1 - "LiquidIndicator.kt"
-Cohesion: 0.22
+Cohesion: 0.24
 Nodes (5): LiquidIndicator(), maxOf(), minOf(), drawNeedle(), TactileChronoScrubber()
 
 ### Community 3 - "ClickTheme.kt"
-Cohesion: 0.08
-Nodes (9): ClickTextTest, resolveAppFontFamily(), ClickPalette, ClickTheme(), dpSpec(), readMonetAccent(), rememberHighContrast(), rememberReducedMotion() (+1 more)
-
-### Community 5 - "GlassDemo"
 Cohesion: 0.23
-Nodes (4): GlassDemoActivity, GlassCard(), GlassDemo(), Architecture (verified against Compose 1.12.1 artifacts)
+Nodes (7): ClickPalette, ClickTheme(), dpSpec(), readMonetAccent(), rememberHighContrast(), rememberReducedMotion(), tracking()
+
+### Community 5 - "GlassDemoActivity.kt"
+Cohesion: 0.20
+Nodes (5): GlassDemoActivity, Architecture (verified against Compose 1.12.1 artifacts), com.click.glass — Liquid Glass engine (written in-house, Phase 2), Cost model (per frame, steady state), Honest limits + upgrade paths
 
 ### Community 6 - "ZoneEntity"
+Cohesion: 0.12
+Nodes (3): ClockRepository, ZoneDao, ZoneEntity
+
+### Community 7 - "TactileSleepChronoDial.kt"
 Cohesion: 0.09
-Nodes (4): ClockRepository, ZoneDao, ZoneEntity, ClockViewModel
+Nodes (11): BedtimeMath, BedtimeScreen(), TactileSlider(), drawHandle(), HandleIcon, MOON, SUN, PrecomputedTick (+3 more)
 
-### Community 7 - "AlarmScreen"
-Cohesion: 0.05
-Nodes (14): AlarmCheckers, BedtimeMath, AlarmScreen(), formatAlarmTime(), formatRepeatDays(), BedtimeScreen(), TactileSlider(), drawHandle() (+6 more)
-
-### Community 9 - "ClickText"
-Cohesion: 0.11
-Nodes (17): AlarmEditPage(), AmPmHolder(), EditHeader(), hour12(), SectionLabel(), SoundRow(), ThemeSwatches(), ClickDialog() (+9 more)
+### Community 9 - "AlarmDetailScreen.kt"
+Cohesion: 0.10
+Nodes (16): AlarmEditPage(), AmPmHolder(), EditHeader(), hour12(), SectionLabel(), SoundRow(), ThemeSwatches(), ClickButton() (+8 more)
 
 ### Community 10 - "AlarmEntity"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (3): AlarmRepository, AlarmEntity, AlarmViewModel
 
-### Community 12 - "rememberAppLocale"
-Cohesion: 0.15
-Nodes (11): CityPicker(), ClockFaceMode, ANALOG, DIGITAL, ClockFaceToggle(), ClockScreen(), HomeHeroCard(), ZoneCard() (+3 more)
+### Community 12 - "ClickIcon"
+Cohesion: 0.12
+Nodes (14): ClickIcon(), NavHeadlinePage(), CityPicker(), ClockFaceMode, ANALOG, DIGITAL, ClockFaceToggle(), ClockScreen() (+6 more)
 
 ### Community 13 - "SettingsComponents.kt"
-Cohesion: 0.10
-Nodes (15): ClickApp, TactileSwitch(), SettingDivider(), SettingNavigationRow(), SettingRow(), SettingSectionHeader(), SettingSliderRow(), SettingToggleRow() (+7 more)
-
-### Community 15 - "BedtimeViewModel"
-Cohesion: 0.06
-Nodes (7): BedtimeDndManager, BedtimeViewModel, BrightnessChip(), NightstandClockScreen(), NightstandTimeSnapshot, DotMatrixDigit(), DotMatrixTimeDisplay()
+Cohesion: 0.08
+Nodes (16): ClickApp, ClickSlider(), TactileSwitch(), SettingDivider(), SettingNavigationRow(), SettingRow(), SettingSectionHeader(), SettingSliderRow() (+8 more)
 
 ### Community 16 - "AlarmDetailContent"
-Cohesion: 0.19
-Nodes (7): AlarmDetailContent(), AlarmDetailScreen(), DayBitmaskHelper, previewVibrationPattern(), SectionHeader(), ThemeVariantSelector(), DayCircles()
+Cohesion: 0.26
+Nodes (6): AlarmDetailContent(), AlarmDetailScreen(), DayBitmaskHelper, previewVibrationPattern(), SectionHeader(), ThemeVariantSelector()
 
 ### Community 18 - "DataBackupManager.kt"
-Cohesion: 0.15
-Nodes (4): BackupAlarmDto, BackupPayload, BackupPayloadDto, BackupSettings
+Cohesion: 0.17
+Nodes (5): BackupAlarmDto, BackupPayload, BackupPayloadDto, BackupSettings, DataBackupManager
 
-### Community 19 - "TactileFab"
-Cohesion: 0.22
-Nodes (6): formatDuration(), TactileFab(), TimerRing(), HeroTimerCard(), TimerBentoRow(), TimerScreen()
+### Community 19 - "TimerScreen.kt"
+Cohesion: 0.13
+Nodes (9): ClickHeader(), ButtonInButton(), TactileFab(), TactileFabVariant, Accent, Surface, HeroTimerCard(), TimerBentoRow() (+1 more)
+
+### Community 20 - "AlarmScheduler"
+Cohesion: 0.10
+Nodes (7): AlarmScheduler, accentForVariant(), FiringActivity, FiringMission(), FiringScreen(), MissionProblem, newMissionProblem()
 
 ### Community 22 - "RingtoneHelper.kt"
 Cohesion: 0.14
 Nodes (3): RingtoneHelper, RingtonePreviewPlayer, Runnable
 
-### Community 23 - "ClickDatabase"
-Cohesion: 0.07
-Nodes (6): ClickDatabase, LapEntity, StopwatchDao, StopwatchStateEntity, StopwatchRepository, DataModule
+### Community 23 - "StopwatchViewModel.kt"
+Cohesion: 0.06
+Nodes (10): LapEntity, StopwatchDao, StopwatchStateEntity, StopwatchRepository, SplitTime, StopwatchMath, StopwatchScreen(), StopwatchViewModel (+2 more)
 
-### Community 24 - "GlassBackdrop.kt"
-Cohesion: 0.30
-Nodes (6): GlassAtmosphere, GlassBackdrop, GlassBlob, glassSource(), rememberGlassBackdrop(), previewAtmosphere()
+### Community 24 - "Offset"
+Cohesion: 0.26
+Nodes (8): GlassAtmosphere, GlassBackdrop, GlassBlob, glassSource(), rememberGlassBackdrop(), GlassCard(), GlassDemo(), previewAtmosphere()
 
 ### Community 25 - "NavPager.kt"
-Cohesion: 0.06
-Nodes (16): accentForVariant(), FiringActivity, FiringMission(), FiringScreen(), MissionProblem, newMissionProblem(), NavBar(), dockSwipe() (+8 more)
-
-### Community 26 - "Feedback"
-Cohesion: 0.33
-Nodes (6): Feedback, COMMIT, ERROR, SNAP, SUCCESS, TICK
+Cohesion: 0.23
+Nodes (6): dockSwipe(), ImmediateDragState, NavPagerState, navSwipe(), PageVelocity, rememberNavPagerState()
 
 ### Community 27 - "Click Tactile & Liquid Glass Design System"
 Cohesion: 0.10
@@ -212,40 +210,36 @@ Nodes (12): 1. Tactile Chrono-Scrubber & Physical Instruments, 2. Ethereal Liqui
 Cohesion: 0.18
 Nodes (10): 1. ⏱️ Tactile Chrono-Dial & Bedtime System, 2. 🌙 Minimalist OLED Nightstand Surface, 3. 💎 Craftsman Dedication & Dynamic Caliber Versioning, 4. 🚀 Zero-Allocation 120 FPS Performance Architecture, 5. 🎨 Bespoke Tactile & Visual Styling, Click v1.0.0 — Precision Horology & Tactile Chronometry, 🔒 Cryptographic Hashes (SHA-256), 📲 Direct Device Installation (+2 more)
 
-### Community 32 - "Immediate Row Drag & Gesture Handling"
-Cohesion: 0.17
+### Community 32 - "SwipeDismissRow.kt"
+Cohesion: 0.16
 Nodes (5): ImmediateRowDrag, rememberImmediateRowDrag(), SwipeDismissRow(), Trail, TrashGlyph()
 
-### Community 33 - "GlassStyle"
-Cohesion: 0.31
-Nodes (5): GlassLevel, REGULAR, THICK, THIN, GlassStyle
+### Community 33 - "Click"
+Cohesion: 0.07
+Nodes (30): makeRimShader(), RimUniforms, GlassLevel, REGULAR, THICK, THIN, GlassStyle, Accent (+22 more)
 
 ### Community 34 - "ClickTab"
-Cohesion: 0.11
-Nodes (9): ClickHeader(), ClickTab, ALARM, CLOCK, STOPWATCH, TIMER, ContextFab(), NavHeadlinePage() (+1 more)
+Cohesion: 0.33
+Nodes (5): ClickTab, ALARM, CLOCK, STOPWATCH, TIMER
 
-### Community 36 - "ButtonInButton"
-Cohesion: 0.12
-Nodes (10): ButtonInButton(), ButtonKind, Danger, Ghost, Primary, Secondary, ClickButton(), ClickDiscButton() (+2 more)
+### Community 36 - "ButtonKind"
+Cohesion: 0.40
+Nodes (5): ButtonKind, Danger, Ghost, Primary, Secondary
 
 ### Community 42 - "Tooling Configuration & Node Dependencies"
 Cohesion: 0.15
 Nodes (12): author, description, devDependencies, @solar-icons/cli, keywords, license, main, name (+4 more)
-
-### Community 45 - "StopwatchScreen"
-Cohesion: 0.18
-Nodes (4): SplitTime, StopwatchMath, StopwatchScreen(), StopwatchMathTest
 
 ### Community 46 - "Physical Instrumentation & Tactile Demo"
 Cohesion: 0.35
 Nodes (7): ButtonInButton(), DotMatrixDigit(), drawVermilionNeedle(), FloatingGlassDock(), get5x7Pattern(), liquidGlass(), TactileChronoScrubberRuler()
 
 ### Community 49 - ".parse"
-Cohesion: 0.23
-Nodes (3): BackupSerializer, SingleAlarmExportDto, BackupAndRestoreTest
+Cohesion: 0.14
+Nodes (7): BackupSerializer, Error, ParseResult, Result, SingleAlarmExportDto, Success, BackupAndRestoreTest
 
 ### Community 50 - "validateThemeMode"
-Cohesion: 0.23
+Cohesion: 0.25
 Nodes (4): clampSnooze(), validateThemeMode(), SettingsPageTest, SettingsRepositoryTest
 
 ### Community 52 - "Click ⏱️ — Precision Horology & Tactile Chronometry"
@@ -261,36 +255,48 @@ Cohesion: 0.38
 Nodes (8): AlarmDetail, Bedtime, ClickDestination, MainShell, Nightstand, PermissionsCenter, PrimitivesDemo, Settings
 
 ### Community 57 - ".remaining"
-Cohesion: 0.20
+Cohesion: 0.18
 Nodes (3): TimerMath, TimerMathTest, TimerPageTest
 
-### Community 63 - "DataBackupManager"
-Cohesion: 0.29
-Nodes (5): DataBackupManager, Error, ParseResult, Result, Success
+### Community 59 - "PermissionsCenterScreen.kt"
+Cohesion: 0.19
+Nodes (10): TactileCard(), TactileCardVariant, Hero, Recessed, Standard, PermanentGrantRow(), PermissionItemCard(), PermissionsCenterScreen() (+2 more)
 
-### Community 75 - "com.click.glass — Liquid Glass engine (written in-house, Phase 2)"
-Cohesion: 0.50
-Nodes (3): com.click.glass — Liquid Glass engine (written in-house, Phase 2), Cost model (per frame, steady state), Honest limits + upgrade paths
+### Community 63 - "AlarmScreen"
+Cohesion: 0.19
+Nodes (4): AlarmCheckers, AlarmScreen(), formatAlarmTime(), formatRepeatDays()
+
+### Community 75 - "DotMatrix.kt"
+Cohesion: 0.28
+Nodes (5): BrightnessChip(), NightstandClockScreen(), NightstandTimeSnapshot, DotMatrixDigit(), DotMatrixTimeDisplay()
+
+### Community 79 - "ZoneFormat"
+Cohesion: 0.17
+Nodes (3): ZoneFormat, ClockPageTest, ZoneFormatTest
+
+### Community 85 - "ClickNavHost"
+Cohesion: 0.32
+Nodes (3): ClickNavHost(), MainShellScreen(), ContextFab()
 
 ## Knowledge Gaps
 - **26 isolated node(s):** `THIN`, `REGULAR`, `THICK`, `ALARM`, `CLOCK` (+21 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 249 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 255 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **54 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AlarmEntity` connect `AlarmEntity` to `SettingsScreen.kt`, `ClickText`, `assertequals`, `BedtimeViewModel`, `AlarmDetailContent`, `.parse`, `DataBackupManager.kt`, `AlarmEngineTest`, `ClickDatabase`, `AlarmDao`, `DataBackupManager`?**
-  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+- **Why does `AlarmEntity` connect `AlarmEntity` to `FiringActivity.kt`, `AlarmDetailScreen.kt`, `launch`, `ClickDatabase`, `assertequals`, `BedtimeViewModel`, `AlarmDetailContent`, `.parse`, `DataBackupManager.kt`, `.isBundledUri`, `AlarmDao`?**
+  _High betweenness centrality (0.115) - this node is a cross-community bridge._
 - **What connects `THIN`, `REGULAR`, `THICK` to the rest of the system?**
   _26 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `SettingsScreen.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.05005734331781691 - nodes in this community are weakly interconnected._
-- **Why does `Click` connect `SettingsScreen.kt` to `GlassStyle`, `LiquidIndicator.kt`, `ClickTheme.kt`, `ClickText`, `Motion`, `SettingsComponents.kt`, `assertequals`, `ClickIcon`, `NavPager.kt`, `Feedback`, `GlassStyleTest.kt`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **Should `FiringActivity.kt` be split into smaller, more focused modules?**
+  _Cohesion score 0.1349019607843137 - nodes in this community are weakly interconnected._
+- **Why does `Click` connect `Click` to `FiringActivity.kt`, `LiquidIndicator.kt`, `TactileSleepChronoDial.kt`, `AlarmDetailScreen.kt`, `ClickIcon`, `SettingsComponents.kt`, `assertequals`, `TimerScreen.kt`, `NavPager.kt`, `SettingsScreen.kt`, `SwipeDismissRow.kt`, `ClockScreen.kt`, `ClickIcon.kt`, `PermissionsCenterScreen.kt`, `PrimitivesTest.kt`, `TabGlyphs.kt`, `.perform`, `ReorderableColumn.kt`, `WheelPicker.kt`, `ClickTextTest.kt`, `TimerRing.kt`, `TimerLinearProgress.kt`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `SettingsRepository` be split into smaller, more focused modules?**
   _Cohesion score 0.1225296442687747 - nodes in this community are weakly interconnected._
-- **Why does `ClickText()` connect `ClickText` to `SettingsScreen.kt`, `LiquidIndicator.kt`, `ClickTab`, `ClickTheme.kt`, `ButtonInButton`, `GlassDemo`, `AlarmScreen`, `rememberAppLocale`, `ClickField`, `SettingsComponents.kt`, `BedtimeViewModel`, `AlarmDetailContent`, `StopwatchScreen`, `TactileFab`, `NavPager.kt`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
-- **Should `ClickTheme.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.07965860597439545 - nodes in this community are weakly interconnected._
+- **Why does `ClickText()` connect `AlarmDetailScreen.kt` to `FiringActivity.kt`, `LiquidIndicator.kt`, `Click`, `TactileSleepChronoDial.kt`, `ClockScreen.kt`, `DotMatrix.kt`, `ClickIcon`, `SettingsComponents.kt`, `ClickText.kt`, `AlarmDetailContent`, `TimerScreen.kt`, `ClickTextTest.kt`, `AlarmScheduler`, `StopwatchViewModel.kt`, `Offset`, `SettingsScreen.kt`, `PermissionsCenterScreen.kt`, `AlarmScreen`?**
+  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+- **Should `SettingsViewModel` be split into smaller, more focused modules?**
+  _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._

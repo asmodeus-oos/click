@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/Release-v1.0.0-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/Release-v1.0.2-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/v1.0.2)
 [![Android](https://img.shields.io/badge/Android-13%20to%2016-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF.svg?style=for-the-badge&logo=kotlin)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose-Foundation%20(Zero%20M3)-4285F4.svg?style=for-the-badge&logo=jetpackcompose)](https://developer.android.com/jetpack/compose)
@@ -62,8 +62,15 @@
 
 ### 5. Precision Timer & Stopwatch
 - **Perimeter LED Countdown Ring**: Concentric timer ring surrounded by a 60-dot illuminated LED perimeter with real-time sweep progress.
+- **0ms Instant Response**: Zero-latency optimistic state pipeline guaranteeing instantaneous reaction on Start, Pause, Resume, and Stop.
 - **Dual Detent Wheel Pickers**: Tactile drum wheel pickers for selecting hours, minutes, and seconds.
 - **100th-Second Precision Chronograph**: High-resolution stopwatch with lap analytics highlighting fastest and slowest splits with haptic cadence.
+
+### 6. Multi-Level Anti-Modification & Integrity Shield
+- **Cryptographic Signature Pinning**: RSA-2048 SHA-256 certificate validation against authentic keystore digests.
+- **Root & Superuser Detection**: Real-time scanning for `su` binaries, Magisk, KernelSU, APatch, and test-keys build tags.
+- **Hooking Framework Interception**: Active class, stack trace, and memory map protection against Xposed, LSPosed, EdXposed, SandHook, Pine, Substrate, and Frida.
+- **Hard Numerical Cascade Corruption**: Tampering attempts trigger numerical seed corruption and immediate uncatchable process termination (`Runtime.getRuntime().halt(-1)`).
 
 ---
 

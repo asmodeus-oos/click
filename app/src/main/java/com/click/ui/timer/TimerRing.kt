@@ -1,13 +1,9 @@
 package com.click.ui.timer
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -16,10 +12,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.click.ui.theme.Click
 import com.click.ui.theme.LocalPalette
-import com.click.ui.theme.LocalReducedMotion
-import com.click.ui.theme.floatSpec
 
 /**
  * Progress ring. Progress rides the critically-damped spring (no overshoot
@@ -36,21 +29,7 @@ fun TimerRing(
     content: @Composable () -> Unit = {},
 ) {
     val palette = LocalPalette.current
-    val reduced = LocalReducedMotion.current
-    val sweep = remember { Animatable(progress.coerceIn(0f, 1f)) }
-    if (animated) {
-        LaunchedEffect(progress) {
-            if (reduced) {
-                sweep.snapTo(progress.coerceIn(0f, 1f))
-            } else {
-                sweep.animateTo(
-                    progress.coerceIn(0f, 1f),
-                    animationSpec = Click.Motion.uiDefault.floatSpec(),
-                )
-            }
-        }
-    }
-    val currentSweep = if (animated && !reduced) sweep.value else progress.coerceIn(0f, 1f)
+    val currentSweep = progress.coerceIn(0f, 1f)
     val trackPx = with(LocalDensity.current) { trackWidth.toPx() }
     val isLargeDial = size >= 120.dp
 

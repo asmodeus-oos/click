@@ -45,7 +45,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
@@ -54,7 +53,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
@@ -85,7 +83,6 @@ import com.click.ui.theme.ClickText
 import com.click.ui.theme.FxPrefs
 import com.click.ui.theme.GeistMonoFamily
 import com.click.ui.theme.LocalAppFontFamily
-import com.click.ui.theme.SwitzerFamily
 import com.click.ui.theme.ThemePrefs
 import com.click.ui.theme.readMonetAccent
 
@@ -1135,59 +1132,30 @@ fun SettingsScreen(
             TactileCard(
                 modifier = Modifier.fillMaxWidth(),
                 variant = TactileCardVariant.Standard,
-                contentPadding = 18.dp,
+                contentPadding = 20.dp,
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    // 1. Horological Brand & Chronometry Header
+                    // Header: Brand & Caliber Version
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(40.dp)
-                                    .clip(CircleShape)
-                                    .background(ClickColors.surfaceRecessed)
-                                    .border(
-                                        width = 1.dp,
-                                        brush = Brush.verticalGradient(
-                                            listOf(
-                                                if (ClickColors.isDark) Color.White.copy(alpha = 0.25f) else Color.White.copy(alpha = 0.85f),
-                                                Color.Transparent,
-                                            ),
-                                        ),
-                                        shape = CircleShape,
-                                    ),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Image(
-                                    painter = painterResource(R.drawable.ic_click_clock),
-                                    contentDescription = "Click Brand Emblem",
-                                    colorFilter = ColorFilter.tint(ClickColors.accent),
-                                    modifier = Modifier.size(22.dp),
-                                )
-                            }
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                ClickText(
-                                    text = "CLICK",
-                                    type = Click.Typography.cardHeader,
-                                    color = ClickColors.text,
-                                    isHeading = true,
-                                )
-                                ClickText(
-                                    text = "Precision Horology & Chronometry Suite",
-                                    type = Click.Typography.captionUpper.copy(size = 10.sp),
-                                    color = ClickColors.textSecondary,
-                                )
-                            }
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            ClickText(
+                                text = "CLICK",
+                                type = Click.Typography.cardHeader,
+                                color = ClickColors.text,
+                                isHeading = true,
+                            )
+                            ClickText(
+                                text = "Precision Tactile Chronometry",
+                                type = Click.Typography.captionUpper.copy(size = 10.sp),
+                                color = ClickColors.textSecondary,
+                            )
                         }
 
                         // Version Capsule
@@ -1207,190 +1175,49 @@ fun SettingsScreen(
                         }
                     }
 
-                    // 2. Lead Architect & Master Craftsman Spotlight (Pinterest Style & Breathable)
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(Click.Radius.card))
-                            .background(ClickColors.surfaceCard)
-                            .border(
-                                width = 1.dp,
-                                brush = Brush.verticalGradient(
-                                    listOf(
-                                        if (ClickColors.isDark) Color.White.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.85f),
-                                        ClickColors.hairline,
-                                    ),
-                                ),
-                                shape = RoundedCornerShape(Click.Radius.card),
-                            )
-                            .padding(20.dp),
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            // Header Row: Monogram Seal + Title + Profile Pill
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(14.dp),
-                            ) {
-                                // Horological Craftsman Seal
-                                Box(
-                                    modifier = Modifier
-                                        .size(50.dp)
-                                        .clip(CircleShape)
-                                        .background(ClickColors.surfaceRecessed)
-                                        .border(
-                                            width = 1.5.dp,
-                                            brush = Brush.sweepGradient(
-                                                listOf(
-                                                    ClickColors.accent,
-                                                    ClickColors.accentGlow,
-                                                    ClickColors.accent,
-                                                ),
-                                            ),
-                                            shape = CircleShape,
-                                        ),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    ClickText(
-                                        text = "ME",
-                                        type = Click.Typography.headline.copy(size = 19.sp),
-                                        color = ClickColors.accent,
-                                        fontFamily = SwitzerFamily,
-                                    )
-                                }
+                    SettingDivider()
 
-                                Column(
-                                    modifier = Modifier.weight(1f),
-                                    verticalArrangement = Arrangement.spacedBy(3.dp),
-                                ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(6.dp)
-                                                .clip(CircleShape)
-                                                .background(ClickColors.accent),
-                                        )
-                                        Spacer(Modifier.width(6.dp))
-                                        ClickText(
-                                            text = "LEAD ARCHITECT & CRAFTSMAN",
-                                            type = Click.Typography.captionUpper.copy(size = 9.sp),
-                                            color = ClickColors.accent,
-                                        )
-                                    }
-                                    ClickText(
-                                        text = "Dr. Mohamed Elsayed",
-                                        type = Click.Typography.sectionTitle.copy(size = 17.5.sp),
-                                        color = ClickColors.text,
-                                        isHeading = true,
-                                    )
-                                }
-
-                                // Craftsman Identifier Badge
-                                Box(
-                                    modifier = Modifier
-                                        .clip(RoundedCornerShape(Click.Radius.pill))
-                                        .background(ClickColors.surfaceRecessed)
-                                        .border(1.dp, ClickColors.hairline, RoundedCornerShape(Click.Radius.pill))
-                                        .padding(horizontal = 10.dp, vertical = 6.dp),
-                                    contentAlignment = Alignment.Center,
-                                ) {
-                                    ClickText(
-                                        text = "@asmodeus-oos",
-                                        type = Click.Typography.captionUpper.copy(size = 9.5.sp),
-                                        fontFamily = GeistMonoFamily,
-                                        color = ClickColors.textSecondary,
-                                    )
-                                }
-                            }
-
-                            // Summarized Craftsman Philosophy Statement
-                            ClickText(
-                                text = "Conceived and hand-engineered with bespoke tactile physics, deterministic chronometry, zero analytics or telemetry, and uncompromised Jetpack Compose Foundation primitives.",
-                                type = Click.Typography.body.copy(size = 12.5.sp),
-                                color = ClickColors.textSecondary,
-                            )
-
-                            // Summarized Trait Bento Badges
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                val badges = listOf("Tactile Physics", "100% Foundation", "Zero Telemetry")
-                                badges.forEach { badge ->
-                                    Box(
-                                        modifier = Modifier
-                                            .clip(RoundedCornerShape(Click.Radius.pill))
-                                            .background(ClickColors.surfaceRecessed)
-                                            .border(1.dp, ClickColors.hairline, RoundedCornerShape(Click.Radius.pill))
-                                            .padding(horizontal = 10.dp, vertical = 5.dp),
-                                    ) {
-                                        ClickText(
-                                            text = badge,
-                                            type = Click.Typography.captionUpper.copy(size = 9.sp),
-                                            color = ClickColors.textMuted,
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    // 3. Caliber Technical Specifications Grid (Detailed & Breathable)
+                    // Caliber Specifications
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ClickText(
-                            text = "CALIBER SPECIFICATIONS",
-                            type = Click.Typography.captionUpper.copy(size = 10.sp),
-                            color = ClickColors.textTertiary,
-                        )
-
                         AboutSpecRow(
-                            label = "Caliber Version",
-                            value = "v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})",
+                            label = "Lead Architect",
+                            value = "Dr. Mohamed Elsayed",
                         )
                         AboutSpecRow(
                             label = "UI Architecture",
-                            value = "100% Foundation (Zero Material)",
+                            value = "100% Compose Foundation",
                         )
                         AboutSpecRow(
                             label = "Persistence",
-                            value = "Offline SQLite & FastPrefs DataStore",
+                            value = "Offline SQLite & FastPrefs",
                         )
                         AboutSpecRow(
                             label = "Chronometry",
-                            value = "RenderThread 120Hz Spring Physics",
+                            value = "120Hz Hardware Monotonic Physics",
                         )
                         AboutSpecRow(
-                            label = "Telemetry & Privacy",
-                            value = "Zero Trackers · No Internet Access",
+                            label = "Privacy & Telemetry",
+                            value = "Zero Trackers · 100% Offline",
                         )
                     }
 
                     SettingDivider()
 
-                    // 4. Open Source & License Credits (Generously Spaced, No Crowding)
-                    Column(
+                    // Footer Specification Note
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            ClickText(
-                                text = "Solar Icons: CC BY 4.0",
-                                type = Click.Typography.captionUpper.copy(size = 10.sp),
-                                color = ClickColors.textSecondary,
-                            )
-                            ClickText(
-                                text = "Typography: SIL OFL 1.1",
-                                type = Click.Typography.captionUpper.copy(size = 10.sp),
-                                color = ClickColors.textSecondary,
-                            )
-                        }
+                        ClickText(
+                            text = "Build ${BuildConfig.VERSION_CODE}",
+                            type = Click.Typography.captionUpper.copy(size = 10.sp),
+                            fontFamily = GeistMonoFamily,
+                            color = ClickColors.textTertiary,
+                        )
                         ClickText(
                             text = "Independent Horological Craftsmanship",
-                            type = Click.Typography.captionUpper.copy(size = 9.sp),
+                            type = Click.Typography.captionUpper.copy(size = 10.sp),
                             color = ClickColors.textTertiary,
                         )
                     }
