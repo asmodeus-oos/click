@@ -79,6 +79,7 @@ import kotlin.math.roundToInt
 fun BedtimeScreen(
     onNavigateBack: () -> Unit,
     onOpenNightstand: () -> Unit,
+    onOpenZen: (durationMinutes: Int, strictLock: Boolean, soundscapeTrack: String) -> Unit = { _, _, _ -> },
     viewModel: BedtimeViewModel = hiltViewModel(),
     modifier: Modifier = Modifier,
 ) {
@@ -100,6 +101,11 @@ fun BedtimeScreen(
     val windDownReminder by viewModel.windDownReminderMinutes.collectAsState()
     val soundscapeTrack by viewModel.soundscapeTrack.collectAsState()
     val isPlayingPreview by viewModel.isPlayingPreview.collectAsState()
+    val zenDurationMinutes by viewModel.zenDurationMinutes.collectAsState()
+    val zenStrictLock by viewModel.zenStrictLock.collectAsState()
+    val zenSoundscape by viewModel.zenSoundscape.collectAsState()
+    val zenBreatheEnabled by viewModel.zenBreatheEnabled.collectAsState()
+    val zenTotalMinutes by viewModel.zenTotalMinutes.collectAsState()
     val use24h by viewModel.use24h.collectAsState()
 
     DisposableEffect(Unit) {
@@ -330,6 +336,292 @@ fun BedtimeScreen(
                             )
                         },
                     )
+                }
+
+                // ── Zen Focus & Recovery Sanctuary Module ─────────────────
+                item {
+                    TactileCard(
+                        variant = TactileCardVariant.Standard,
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = 20.dp,
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                        ) {
+                            // Section Header with Mindful Minutes Pill
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                    ClickText(
+                                        text = "ZEN FOCUS & RECOVERY",
+                                        type = Click.Typography.captionUpper,
+                                        color = ClickColors.accent,
+                                    )
+                                    ClickText(
+                                        text = "$zenDurationMinutes Minutes Sanctuary",
+                                        type = Click.Typography.sectionTitle.copy(size = 20.sp),
+                                        color = ClickColors.text,
+                                    )
+                                }
+
+                                Box(
+                                    modifier = Modifier
+                                        .clip(CircleShape)
+                                        .background(ClickColors.accent.copy(alpha = 0.15f))
+                                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                                ) {
+                                    ClickText(
+                                        text = if (zenTotalMinutes > 0) "${zenTotalMinutes}m focused" else "Mindful Focus",
+                                        type = Click.Typography.captionUpper.copy(size = 11.sp),
+                                        color = ClickColors.accent,
+                                    )
+                                }
+                            }
+
+                            ClickText(
+                                text = "OnePlus/OPPO inspired deep focus lock, procedural audio soundscapes & resonant autonomic breathing pulse.",
+                                type = Click.Typography.body.copy(size = 13.sp),
+                                color = ClickColors.textMuted,
+                            )
+
+                            // Duration Steppers + ClickSlider
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                ClickDiscButton(
+                                    size = 40.dp,
+                                    onClick = {
+                                        ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                        viewModel.adjustZenDurationMinutes(-5)
+                                    },
+                                    clickLabel = "Decrease zen duration",
+                                ) {
+                                    ClickText(
+                                        text = "−5",
+                                        type = Click.Typography.captionUpper.copy(size = 12.sp),
+                                        color = ClickColors.text,
+                                    )
+                                }
+
+                                TactileSlider(
+                                    value = zenDurationMinutes.toFloat(),
+                                    range = 5f..120f,
+                                    step = 5f,
+                                    onValueChange = { viewModel.setZenDurationMinutes(it.roundToInt()) },
+                                    modifier = Modifier.weight(1f),
+                                    activeColor = ClickColors.accent,
+                                )
+
+                                ClickDiscButton(
+                                    size = 40.dp,
+                                    onClick = {
+                                        ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                        viewModel.adjustZenDurationMinutes(5)
+                                    },
+                                    clickLabel = "Increase zen duration",
+                                ) {
+                                    ClickText(
+                                        text = "+5",
+                                        type = Click.Typography.captionUpper.copy(size = 12.sp),
+                                        color = ClickColors.text,
+                                    )
+                                }
+                            }
+
+                            // Quick Shortcuts: 15m, 25m, 45m, 60m, 90m
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                listOf(15, 25, 45, 60, 90).forEach { mins ->
+                                    val isSelected = zenDurationMinutes == mins
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(CircleShape)
+                                            .background(if (isSelected) ClickColors.accent.copy(alpha = 0.20f) else ClickColors.surfaceRecessed)
+                                            .border(1.dp, if (isSelected) ClickColors.accent else Color.Transparent, CircleShape)
+                                            .clickable {
+                                                ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                                viewModel.setZenDurationMinutes(mins)
+                                            }
+                                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        ClickText(
+                                            text = "${mins}m",
+                                            type = Click.Typography.captionUpper.copy(size = 11.sp),
+                                            color = if (isSelected) ClickColors.accent else ClickColors.textSecondary,
+                                        )
+                                    }
+                                }
+                            }
+
+                            // Schelling Strict Lock Toggle
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                ) {
+                                    ClickText(
+                                        text = "Schelling Commitment Lock",
+                                        type = Click.Typography.body.copy(size = 15.sp),
+                                        color = ClickColors.text,
+                                    )
+                                    ClickText(
+                                        text = "Requires 3s physical long-press countdown to abort. Destroys impulse checking.",
+                                        type = Click.Typography.captionUpper.copy(size = 11.sp),
+                                        color = ClickColors.textMuted,
+                                    )
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                TactileSwitch(
+                                    checked = zenStrictLock,
+                                    onCheckedChange = {
+                                        ClickFx.perform(haptics, Click.Feedback.COMMIT)
+                                        viewModel.setZenStrictLock(it)
+                                    },
+                                    activeColor = ClickColors.accent,
+                                )
+                            }
+
+                            // Resonant 4s / 4s Autonomic Breathing Guide Toggle
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                ) {
+                                    ClickText(
+                                        text = "Autonomic Breathing Guide",
+                                        type = Click.Typography.body.copy(size = 15.sp),
+                                        color = ClickColors.text,
+                                    )
+                                    ClickText(
+                                        text = "Resonant 4s inhale / 4s exhale halo for heart-rate variability & nervous relaxation.",
+                                        type = Click.Typography.captionUpper.copy(size = 11.sp),
+                                        color = ClickColors.textMuted,
+                                    )
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                TactileSwitch(
+                                    checked = zenBreatheEnabled,
+                                    onCheckedChange = {
+                                        ClickFx.perform(haptics, Click.Feedback.COMMIT)
+                                        viewModel.setZenBreatheEnabled(it)
+                                    },
+                                    activeColor = ClickColors.accent,
+                                )
+                            }
+
+                            // Ambient Focus Soundscape Selector
+                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                ClickText(
+                                    text = "FOCUS SOUNDSCAPE",
+                                    type = Click.Typography.captionUpper.copy(size = 10.sp),
+                                    color = ClickColors.textMuted,
+                                )
+
+                                val zenTones = listOf(
+                                    "ocean_waves" to "Alpha Waves",
+                                    "deep_space" to "108Hz Drone",
+                                    "forest_rain" to "Forest Rain",
+                                    "mechanical_escapement" to "60 BPM Horology",
+                                    "" to "Silent Void",
+                                )
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    zenTones.take(3).forEach { (id, label) ->
+                                        val isSel = zenSoundscape == id
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .clip(RoundedCornerShape(Click.Radius.compact))
+                                                .background(if (isSel) ClickColors.accent.copy(alpha = 0.20f) else ClickColors.surfaceRecessed)
+                                                .border(1.dp, if (isSel) ClickColors.accent else Color.Transparent, RoundedCornerShape(Click.Radius.compact))
+                                                .clickable {
+                                                    ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                                    viewModel.setZenSoundscape(id)
+                                                }
+                                                .padding(horizontal = 6.dp, vertical = 10.dp),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            ClickText(
+                                                text = label,
+                                                type = Click.Typography.captionUpper.copy(size = 10.sp),
+                                                color = if (isSel) ClickColors.accent else ClickColors.textSecondary,
+                                                maxLines = 1,
+                                            )
+                                        }
+                                    }
+                                }
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    zenTones.drop(3).forEach { (id, label) ->
+                                        val isSel = zenSoundscape == id
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .clip(RoundedCornerShape(Click.Radius.compact))
+                                                .background(if (isSel) ClickColors.accent.copy(alpha = 0.20f) else ClickColors.surfaceRecessed)
+                                                .border(1.dp, if (isSel) ClickColors.accent else Color.Transparent, RoundedCornerShape(Click.Radius.compact))
+                                                .clickable {
+                                                    ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                                    viewModel.setZenSoundscape(id)
+                                                }
+                                                .padding(horizontal = 6.dp, vertical = 10.dp),
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            ClickText(
+                                                text = label,
+                                                type = Click.Typography.captionUpper.copy(size = 10.sp),
+                                                color = if (isSel) ClickColors.accent else ClickColors.textSecondary,
+                                                maxLines = 1,
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+
+                            Spacer(Modifier.height(4.dp))
+
+                            // Enter Zen Sanctuary Button-in-Button CTA
+                            ButtonInButton(
+                                text = "Begin Zen Sanctuary (${zenDurationMinutes}m)",
+                                onClick = {
+                                    onOpenZen(zenDurationMinutes, zenStrictLock, zenSoundscape)
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                innerDiscColor = ClickColors.accent,
+                                innerGlyph = {
+                                    ClickIcon(
+                                        imageVector = SolarIcons.Play,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        size = 18.dp,
+                                    )
+                                },
+                            )
+                        }
+                    }
                 }
 
                 // ── Module 1: Custom Target Sleep Duration ───────────────

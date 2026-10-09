@@ -67,6 +67,26 @@ object ClickToneEngine {
             name = "Sunrise Radiance",
             description = "Ascending golden morning chime chords with ethereal acoustic shimmer",
         ),
+        ToneInfo(
+            id = "ocean_waves",
+            name = "Alpha Ocean Surf",
+            description = "Gentle surging waves with pink noise for alpha wave meditation and sleep",
+        ),
+        ToneInfo(
+            id = "deep_space",
+            name = "Deep Space Drone",
+            description = "Ethereal 108 Hz delta wave harmonic resonance for deep restorative sanctuary",
+        ),
+        ToneInfo(
+            id = "forest_rain",
+            name = "Shinrin-yoku Rain",
+            description = "Soft organic pine needle raindrops with gentle natural ambient white noise",
+        ),
+        ToneInfo(
+            id = "mechanical_escapement",
+            name = "Swiss Escapement",
+            description = "Calming 60 BPM precision horological mechanical lever escapement heartbeat",
+        ),
     )
 
     fun isBundledUri(uriString: String?): Boolean =
@@ -136,6 +156,10 @@ object ClickToneEngine {
             "mechanical_chime" -> generateMechanicalChime(sampleRate)
             "gentle_chimes" -> generateGentleChimes(sampleRate)
             "sunrise_radiance" -> generateSunriseRadiance(sampleRate)
+            "ocean_waves" -> generateOceanWaves(sampleRate)
+            "deep_space" -> generateDeepSpace(sampleRate)
+            "forest_rain" -> generateForestRain(sampleRate)
+            "mechanical_escapement" -> generateMechanicalEscapement(sampleRate)
             else -> generateGentleChimes(sampleRate)
         }
     }
@@ -283,6 +307,87 @@ object ClickToneEngine {
                 }
             }
             val sample = (wave * 26000.0).toInt().coerceIn(-32767, 32767)
+            buffer[i] = sample.toShort()
+        }
+        return buffer
+    }
+
+    private fun generateOceanWaves(sampleRate: Int): ShortArray {
+        val durationSec = 4.0f
+        val totalSamples = (durationSec * sampleRate).toInt()
+        val buffer = ShortArray(totalSamples)
+        var noiseSeed = 123456789L
+
+        for (i in 0 until totalSamples) {
+            val t = i.toDouble() / sampleRate
+            noiseSeed = (noiseSeed * 1103515245L + 12345L) and 0x7fffffffL
+            val white = (noiseSeed.toDouble() / 0x7fffffffL) * 2.0 - 1.0
+
+            val swell = 0.5 * (1.0 + sin(2 * PI * 0.25 * t - PI / 2))
+            val rumble = 0.45 * sin(2 * PI * 85.0 * t) + 0.25 * sin(2 * PI * 130.0 * t)
+
+            val wave = (0.45 * white + 0.55 * rumble) * swell
+            val sample = (wave * 22000.0).toInt().coerceIn(-32767, 32767)
+            buffer[i] = sample.toShort()
+        }
+        return buffer
+    }
+
+    private fun generateDeepSpace(sampleRate: Int): ShortArray {
+        val durationSec = 4.0f
+        val totalSamples = (durationSec * sampleRate).toInt()
+        val buffer = ShortArray(totalSamples)
+
+        for (i in 0 until totalSamples) {
+            val t = i.toDouble() / sampleRate
+            val wave = 0.50 * sin(2 * PI * 108.0 * t) +
+                0.30 * sin(2 * PI * 216.5 * t) +
+                0.15 * sin(2 * PI * 324.0 * t) +
+                0.05 * sin(2 * PI * 432.0 * t)
+            val env = sin(PI * (t / durationSec)).coerceIn(0.0, 1.0)
+            val sample = (wave * env * 25000.0).toInt().coerceIn(-32767, 32767)
+            buffer[i] = sample.toShort()
+        }
+        return buffer
+    }
+
+    private fun generateForestRain(sampleRate: Int): ShortArray {
+        val durationSec = 3.5f
+        val totalSamples = (durationSec * sampleRate).toInt()
+        val buffer = ShortArray(totalSamples)
+        var seed = 987654321L
+
+        for (i in 0 until totalSamples) {
+            val t = i.toDouble() / sampleRate
+            seed = (seed * 1103515245L + 12345L) and 0x7fffffffL
+            val white = (seed.toDouble() / 0x7fffffffL) * 2.0 - 1.0
+
+            val dropletSlot = (t % 0.12)
+            val droplet = if (dropletSlot < 0.02) {
+                sin(2 * PI * 2800.0 * dropletSlot) * exp(-150.0 * dropletSlot)
+            } else 0.0
+
+            val wave = 0.25 * white + 0.40 * droplet
+            val sample = (wave * 20000.0).toInt().coerceIn(-32767, 32767)
+            buffer[i] = sample.toShort()
+        }
+        return buffer
+    }
+
+    private fun generateMechanicalEscapement(sampleRate: Int): ShortArray {
+        val durationSec = 3.0f
+        val totalSamples = (durationSec * sampleRate).toInt()
+        val buffer = ShortArray(totalSamples)
+
+        for (i in 0 until totalSamples) {
+            val t = i.toDouble() / sampleRate
+            val slot = (t % 1.0)
+            val tick = if (slot < 0.04) {
+                val freq = if ((t.toInt() % 2) == 0) 3200.0 else 2650.0
+                sin(2 * PI * freq * slot) * exp(-120.0 * slot)
+            } else 0.0
+
+            val sample = (tick * 26000.0).toInt().coerceIn(-32767, 32767)
             buffer[i] = sample.toShort()
         }
         return buffer

@@ -42,6 +42,11 @@ class BedtimeViewModel @Inject constructor(
     val sunriseDurationMinutes = repo.sunriseDurationMinutes
     val windDownReminderMinutes = repo.windDownReminderMinutes
     val soundscapeTrack = repo.soundscapeTrack
+    val zenDurationMinutes = repo.zenDurationMinutes
+    val zenStrictLock = repo.zenStrictLock
+    val zenSoundscape = repo.zenSoundscape
+    val zenBreatheEnabled = repo.zenBreatheEnabled
+    val zenTotalMinutes = repo.zenTotalMinutes
     val use24h = settings.use24h
 
     private val _hasDndAccess = MutableStateFlow(com.click.bedtime.BedtimeDndManager.hasDndAccess(context))
@@ -165,6 +170,42 @@ class BedtimeViewModel @Inject constructor(
     fun setSoundscapeTrack(trackId: String) {
         viewModelScope.launch {
             repo.setSoundscapeTrack(trackId)
+        }
+    }
+
+    fun setZenDurationMinutes(minutes: Int) {
+        viewModelScope.launch {
+            repo.setZenDurationMinutes(minutes.coerceIn(5, 180))
+        }
+    }
+
+    fun adjustZenDurationMinutes(delta: Int) {
+        val current = repo.zenDurationMinutes.value
+        val updated = (current + delta).coerceIn(5, 180)
+        setZenDurationMinutes(updated)
+    }
+
+    fun setZenStrictLock(enabled: Boolean) {
+        viewModelScope.launch {
+            repo.setZenStrictLock(enabled)
+        }
+    }
+
+    fun setZenSoundscape(soundscape: String) {
+        viewModelScope.launch {
+            repo.setZenSoundscape(soundscape)
+        }
+    }
+
+    fun setZenBreatheEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            repo.setZenBreatheEnabled(enabled)
+        }
+    }
+
+    fun logCompletedZenSession(durationMinutes: Int) {
+        viewModelScope.launch {
+            repo.logCompletedZenSession(durationMinutes)
         }
     }
 

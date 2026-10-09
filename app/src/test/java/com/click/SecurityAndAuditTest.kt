@@ -57,7 +57,7 @@ class SecurityAndAuditTest {
     @Test
     fun toneEngine_synthesizesValidBundledMetadataAndUris() {
         val tones = ClickToneEngine.BUNDLED_TONES
-        assertEquals(7, tones.size)
+        assertEquals(11, tones.size)
 
         val expectedIds = setOf(
             "loud",
@@ -67,6 +67,10 @@ class SecurityAndAuditTest {
             "mechanical_chime",
             "gentle_chimes",
             "sunrise_radiance",
+            "ocean_waves",
+            "deep_space",
+            "forest_rain",
+            "mechanical_escapement",
         )
         assertEquals(expectedIds, tones.map { it.id }.toSet())
 

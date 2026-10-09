@@ -40,7 +40,11 @@ sealed interface ClickDestination {
     @Serializable
     data object Bedtime : ClickDestination
 
-    /** Minimal OLED black bedside nightstand clock display with keep-screen-on. */
+    /** Minimal OLED black bedside nightstand clock & Zen focus sanctuary display with keep-screen-on. */
     @Serializable
-    data object Nightstand : ClickDestination
+    data class Nightstand(
+        val zenDurationMinutes: Int = 0,
+        val strictLock: Boolean = false,
+        val soundscape: String = "",
+    ) : ClickDestination
 }

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/Release-v1.0.3-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/1.0.3)
+[![Version](https://img.shields.io/badge/Release-v1.0.4-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/1.0.4)
 [![Android](https://img.shields.io/badge/Android-13%20to%2016-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF.svg?style=for-the-badge&logo=kotlin)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose-Foundation%20(Zero%20M3)-4285F4.svg?style=for-the-badge&logo=jetpackcompose)](https://developer.android.com/jetpack/compose)
@@ -47,11 +47,14 @@
 - **Custom Tone & Soundscape Engine**: Bundled gentle waking chimes and tactile bells with audio focus handling and loop stabilization.
 - **Tactile Dismissal & Snooze**: Responsive gestures with haptic feedback curves and swipe-to-dismiss physics.
 
-### 3. Bedtime Mode & Tactile Sleep Chrono-Dial
+### 3. Bedtime & Zen Focus Sanctuary
 - **Tactile 24-Hour Circular Dial**: Dual-thumb circular instrument with dedicated nocturnal Moon Pin (Bedtime) and solar Sun Pin (Wake-up).
 - **Active Sleep Arc**: Radial illuminated sweep gradient reflecting active sleep duration with real-time target deficit/surplus indicators.
-- **Sunrise Alarm Illumination**: Gradual screen illumination ramp and ambient wake tones ahead of alarm triggering.
-- **Wind-Down Reminders**: Proactive bedside notifications helping establish consistent circadian rhythms.
+- **Zen Focus Sanctuary (OnePlus/OPPO Synthesis)**: Bedtime mode seamlessly swallows deep focus capabilities into a unified circadian recovery sanctuary.
+- **Schelling Irreversible Commitment Lock**: Emulates OnePlus Zen Mode strictness with standard Android safety: exits require a 3-second continuous tactile hold with progressive haptic steps, eliminating impulsive distraction loops.
+- **Resonant 4s / 4s Autonomic Breathing Pulse**: Real-time synchronized expanding/contracting breathing halo to stimulate parasympathetic vagal tone and heart-rate variability.
+- **Procedural Ambient Soundscapes**: 4 zero-allocation local PCM soundscapes (*Alpha Waves [Ocean]*, *108Hz Delta Drone [Deep Space]*, *Forest Rain [Shinrin-yoku]*, *60 BPM Lever Horology*).
+- **Mindful Focus Analytics**: Tracks cumulative minutes spent in sanctuary with post-session reflection cards.
 - **System Do Not Disturb (DND) Integration**: Direct integration with system interruption policy filters (`Priority Only` or `Alarms Only`).
 
 ### 4. Minimalist OLED Nightstand Clock Surface

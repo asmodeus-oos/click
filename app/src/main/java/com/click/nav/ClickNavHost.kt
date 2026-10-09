@@ -133,23 +133,42 @@ fun ClickNavHost(
         composable<ClickDestination.Bedtime> {
             com.click.ui.bedtime.BedtimeScreen(
                 onNavigateBack = { navController.popBackStack() },
-                onOpenNightstand = { navController.navigate(ClickDestination.Nightstand) },
+                onOpenNightstand = { navController.navigate(ClickDestination.Nightstand()) },
+                onOpenZen = { duration, strict, soundscape ->
+                    navController.navigate(
+                        ClickDestination.Nightstand(
+                            zenDurationMinutes = duration,
+                            strictLock = strict,
+                            soundscape = soundscape,
+                        )
+                    )
+                },
             )
         }
 
-        composable<ClickDestination.Nightstand> {
+        composable<ClickDestination.Nightstand> { backStackEntry ->
+            val route = backStackEntry.toRoute<ClickDestination.Nightstand>()
             val bedtimeVm: com.click.ui.bedtime.BedtimeViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
             val wakeH by bedtimeVm.wakeHour.collectAsState()
             val wakeM by bedtimeVm.wakeMinute.collectAsState()
             val use24h by bedtimeVm.use24h.collectAsState()
             val dndEnabled by bedtimeVm.dndEnabled.collectAsState()
             val dndFilterMode by bedtimeVm.dndFilterMode.collectAsState()
+            val breatheEnabled by bedtimeVm.zenBreatheEnabled.collectAsState()
+
             com.click.ui.bedtime.NightstandClockScreen(
                 wakeHour = wakeH,
                 wakeMinute = wakeM,
                 use24h = use24h,
-                dndEnabled = dndEnabled,
+                dndEnabled = dndEnabled || route.zenDurationMinutes > 0,
                 dndFilterMode = dndFilterMode,
+                zenDurationMinutes = route.zenDurationMinutes,
+                strictLock = route.strictLock,
+                soundscapeTrack = route.soundscape,
+                breatheEnabled = breatheEnabled,
+                onZenComplete = { duration ->
+                    bedtimeVm.logCompletedZenSession(duration)
+                },
                 onExit = { navController.popBackStack() },
             )
         }

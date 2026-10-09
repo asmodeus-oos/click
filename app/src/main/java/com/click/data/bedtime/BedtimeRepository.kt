@@ -49,6 +49,11 @@ class BedtimeRepository @Inject constructor(
         val WIND_DOWN_REMINDER = intPreferencesKey("wind_down_reminder_minutes")
         val SOUNDSCAPE_TRACK = stringPreferencesKey("soundscape_track")
         val ASSOCIATED_ALARM_ID = longPreferencesKey("associated_alarm_id")
+        val ZEN_DURATION_MINUTES = intPreferencesKey("zen_focus_duration_minutes")
+        val ZEN_STRICT_LOCK = booleanPreferencesKey("zen_strict_lock_enabled")
+        val ZEN_SOUNDSCAPE = stringPreferencesKey("zen_soundscape")
+        val ZEN_BREATHE_ENABLED = booleanPreferencesKey("zen_breathe_enabled")
+        val ZEN_TOTAL_MINUTES = intPreferencesKey("zen_total_minutes")
     }
 
     private val _enabled = MutableStateFlow(fastPrefs.getBoolean("bedtime_enabled", false))
@@ -93,6 +98,21 @@ class BedtimeRepository @Inject constructor(
     private val _associatedAlarmId = MutableStateFlow(fastPrefs.getLong("associated_alarm_id", -1L))
     val associatedAlarmId: StateFlow<Long> = _associatedAlarmId.asStateFlow()
 
+    private val _zenDurationMinutes = MutableStateFlow(fastPrefs.getInt("zen_focus_duration_minutes", 25))
+    val zenDurationMinutes: StateFlow<Int> = _zenDurationMinutes.asStateFlow()
+
+    private val _zenStrictLock = MutableStateFlow(fastPrefs.getBoolean("zen_strict_lock_enabled", false))
+    val zenStrictLock: StateFlow<Boolean> = _zenStrictLock.asStateFlow()
+
+    private val _zenSoundscape = MutableStateFlow(fastPrefs.getString("zen_soundscape", "ocean_waves") ?: "ocean_waves")
+    val zenSoundscape: StateFlow<String> = _zenSoundscape.asStateFlow()
+
+    private val _zenBreatheEnabled = MutableStateFlow(fastPrefs.getBoolean("zen_breathe_enabled", true))
+    val zenBreatheEnabled: StateFlow<Boolean> = _zenBreatheEnabled.asStateFlow()
+
+    private val _zenTotalMinutes = MutableStateFlow(fastPrefs.getInt("zen_total_minutes", 0))
+    val zenTotalMinutes: StateFlow<Int> = _zenTotalMinutes.asStateFlow()
+
     init {
         scope.launch {
             store.data.collect { prefs ->
@@ -110,6 +130,11 @@ class BedtimeRepository @Inject constructor(
                 prefs[Keys.WIND_DOWN_REMINDER]?.let { if (it != _windDownReminderMinutes.value) _windDownReminderMinutes.value = it }
                 prefs[Keys.SOUNDSCAPE_TRACK]?.let { if (it != _soundscapeTrack.value) _soundscapeTrack.value = it }
                 prefs[Keys.ASSOCIATED_ALARM_ID]?.let { if (it != _associatedAlarmId.value) _associatedAlarmId.value = it }
+                prefs[Keys.ZEN_DURATION_MINUTES]?.let { if (it != _zenDurationMinutes.value) _zenDurationMinutes.value = it }
+                prefs[Keys.ZEN_STRICT_LOCK]?.let { if (it != _zenStrictLock.value) _zenStrictLock.value = it }
+                prefs[Keys.ZEN_SOUNDSCAPE]?.let { if (it != _zenSoundscape.value) _zenSoundscape.value = it }
+                prefs[Keys.ZEN_BREATHE_ENABLED]?.let { if (it != _zenBreatheEnabled.value) _zenBreatheEnabled.value = it }
+                prefs[Keys.ZEN_TOTAL_MINUTES]?.let { if (it != _zenTotalMinutes.value) _zenTotalMinutes.value = it }
             }
         }
     }
@@ -192,5 +217,37 @@ class BedtimeRepository @Inject constructor(
         _associatedAlarmId.value = id
         fastPrefs.edit().putLong("associated_alarm_id", id).apply()
         store.edit { it[Keys.ASSOCIATED_ALARM_ID] = id }
+    }
+
+    suspend fun setZenDurationMinutes(minutes: Int) {
+        val clamped = minutes.coerceIn(5, 180)
+        _zenDurationMinutes.value = clamped
+        fastPrefs.edit().putInt("zen_focus_duration_minutes", clamped).apply()
+        store.edit { it[Keys.ZEN_DURATION_MINUTES] = clamped }
+    }
+
+    suspend fun setZenStrictLock(enabled: Boolean) {
+        _zenStrictLock.value = enabled
+        fastPrefs.edit().putBoolean("zen_strict_lock_enabled", enabled).apply()
+        store.edit { it[Keys.ZEN_STRICT_LOCK] = enabled }
+    }
+
+    suspend fun setZenSoundscape(track: String) {
+        _zenSoundscape.value = track
+        fastPrefs.edit().putString("zen_soundscape", track).apply()
+        store.edit { it[Keys.ZEN_SOUNDSCAPE] = track }
+    }
+
+    suspend fun setZenBreatheEnabled(enabled: Boolean) {
+        _zenBreatheEnabled.value = enabled
+        fastPrefs.edit().putBoolean("zen_breathe_enabled", enabled).apply()
+        store.edit { it[Keys.ZEN_BREATHE_ENABLED] = enabled }
+    }
+
+    suspend fun logCompletedZenSession(minutes: Int) {
+        val newTotal = _zenTotalMinutes.value + minutes
+        _zenTotalMinutes.value = newTotal
+        fastPrefs.edit().putInt("zen_total_minutes", newTotal).apply()
+        store.edit { it[Keys.ZEN_TOTAL_MINUTES] = newTotal }
     }
 }

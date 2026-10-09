@@ -27,7 +27,7 @@ class AlarmEngineTest {
 
     @Test
     fun bundledTones_allHaveValidMetadata() {
-        assertEquals(7, ClickToneEngine.BUNDLED_TONES.size)
+        assertEquals(11, ClickToneEngine.BUNDLED_TONES.size)
         for (tone in ClickToneEngine.BUNDLED_TONES) {
             assertTrue(tone.id.isNotEmpty())
             assertTrue(tone.name.isNotEmpty())

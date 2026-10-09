@@ -35,8 +35,8 @@ if (Test-Path $splitsDir) {
 
 $infoJson = @{
     pname = "com.click"
-    versioncode = "103"
-    versionname = "1.0.3"
+    versioncode = "104"
+    versionname = "1.0.4"
     min_api = "33"
     target_api = "35"
     split_types = @("base", "config.arm64_v8a")
