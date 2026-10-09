@@ -1,7 +1,7 @@
 # Graph Report - Click  (2026-10-09)
 
 ## Corpus Check
-- 142 files · ~955,900 words
+- 142 files · ~955,850 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 32 file(s) not represented in the graph (top: .xml 15, .ttf 8, (none) 3)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `29457044`
+- Built from commit: `166bac29`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -275,13 +275,13 @@ Nodes (21): GlassDemoActivity, GlassAtmosphere, GlassBackdrop, GlassBlob, glassS
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `AlarmEntity` connect `AlarmEntity` to `ClockScreen.kt`, `ZoneEntity`, `DataBackupManager`, `ClickText`, `assertequals`, `BedtimeViewModel`, `AlarmDetailContent`, `.parse`, `DataBackupManager.kt`, `AlarmEngineTest`, `AlarmDao`?**
-  _High betweenness centrality (0.110) - this node is a cross-community bridge._
+  _High betweenness centrality (0.106) - this node is a cross-community bridge._
 - **What connects `THIN`, `REGULAR`, `THICK` to the rest of the system?**
   _26 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ClockScreen.kt` be split into smaller, more focused modules?**
   _Cohesion score 0.05703293451147846 - nodes in this community are weakly interconnected._
 - **Why does `ClickText()` connect `ClickText` to `ClockScreen.kt`, `Click`, `ClickTab`, `ClickDiscButton`, `LiquidGlass.kt`, `TactileSleepChronoDial.kt`, `rememberAppLocale`, `SettingsComponents.kt`, `ClickText.kt`, `BedtimeViewModel`, `AlarmDetailContent`, `ClickField`, `FiringScreen`, `ClickTextTest.kt`, `StopwatchViewModel.kt`, `TimerScreen`, `PermissionsCenterScreen`, `AlarmScreen`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+  _High betweenness centrality (0.079) - this node is a cross-community bridge._
 - **Should `FxPrefs` be split into smaller, more focused modules?**
   _Cohesion score 0.12615384615384614 - nodes in this community are weakly interconnected._
 - **Why does `Click` connect `Click` to `ClockScreen.kt`, `LiquidGlass.kt`, `TactileSleepChronoDial.kt`, `ClickText`, `.perform`, `ReorderableColumn.kt`, `SettingsComponents.kt`, `assertequals`, `Feedback`, `ClickIcon`, `ClickTextTest.kt`, `GlassStyle`, `NavPager.kt`, `Motion`?**

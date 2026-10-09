@@ -74,7 +74,7 @@ class SettingsRepository @Inject constructor(
     private val _singleTimer = MutableStateFlow(fastPrefs.getBoolean("single_timer", false))
     val singleTimer: StateFlow<Boolean> = _singleTimer.asStateFlow()
 
-    private val _defaultSnooze = MutableStateFlow(fastPrefs.getInt("default_snooze_minutes", 10))
+    private val _defaultSnooze = MutableStateFlow(fastPrefs.getInt("default_snooze_minutes", 5))
     val defaultSnooze: StateFlow<Int> = _defaultSnooze.asStateFlow()
 
     val currentThemeMode: String get() = _themeMode.value

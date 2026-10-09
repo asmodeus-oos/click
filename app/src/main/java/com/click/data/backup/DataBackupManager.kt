@@ -32,7 +32,7 @@ data class BackupSettings(
     val use24h: Boolean = false,
     val showMilliseconds: Boolean = false,
     val singleTimer: Boolean = false,
-    val defaultSnoozeMinutes: Int = 10,
+    val defaultSnoozeMinutes: Int = 5,
 )
 
 data class BackupPayload(
@@ -52,7 +52,7 @@ internal data class BackupAlarmDto(
     val enabled: Boolean = true,
     val ringtoneUri: String? = null,
     val vibrate: Boolean = true,
-    val snoozeMinutes: Int = 10,
+    val snoozeMinutes: Int = 5,
     val volumeRampSec: Int = 0,
     val vibration: String = "standard",
     val maxSnoozes: Int = -1,
@@ -187,7 +187,7 @@ object BackupSerializer {
                 val enabled = a["enabled"].booleanOr(true)
                 val ringtoneUri = a["ringtoneUri"].stringOrNull()?.takeIf { it.isNotBlank() && it.length <= 256 }
                 val vibrate = a["vibrate"].booleanOr(true)
-                val snoozeMinutes = a["snoozeMinutes"].intOr(10).coerceIn(0, 30)
+                val snoozeMinutes = a["snoozeMinutes"].intOr(5).coerceIn(0, 30)
                 val volumeRampSec = a["volumeRampSec"].intOr(0).coerceIn(0, 300)
                 val vibration = a["vibration"].stringOr("standard").takeIf { it in VALID_VIBRATIONS } ?: "standard"
                 val maxSnoozes = a["maxSnoozes"].intOr(-1).coerceIn(-1, 10)

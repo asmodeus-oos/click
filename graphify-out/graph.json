@@ -2553,7 +2553,7 @@
       "file_type": "code",
       "norm_label": "aboutspecrow()",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1397"
+      "source_location": "L1376"
     },
     {
       "id": "app_src_main_java_com_click_ui_settings_settingsscreen_colortohue",
@@ -2565,7 +2565,7 @@
       "file_type": "code",
       "norm_label": "colortohue()",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1375"
+      "source_location": "L1354"
     },
     {
       "id": "app_src_main_java_com_click_ui_settings_settingsscreen_huecolorslider",
@@ -2577,7 +2577,7 @@
       "file_type": "code",
       "norm_label": "huecolorslider()",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1258"
+      "source_location": "L1237"
     },
     {
       "id": "app_src_main_java_com_click_ui_settings_settingsscreen_huetohex",
@@ -2589,7 +2589,7 @@
       "file_type": "code",
       "norm_label": "huetohex()",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1381"
+      "source_location": "L1360"
     },
     {
       "id": "app_src_main_java_com_click_ui_settings_settingsscreen_queryfilename",
@@ -2601,7 +2601,7 @@
       "file_type": "code",
       "norm_label": "queryfilename()",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1386"
+      "source_location": "L1365"
     },
     {
       "id": "app_src_main_java_com_click_ui_settings_settingsscreen_settingsscreen",
@@ -21055,7 +21055,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1397",
+      "source_location": "L1376",
       "weight": 1.0
     },
     {
@@ -21067,7 +21067,7 @@
       "confidence_score": 1.0,
       "context": "attribute",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1258",
+      "source_location": "L1237",
       "weight": 1.0
     },
     {
@@ -28039,7 +28039,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1411",
+      "source_location": "L1390",
       "weight": 1.0
     },
     {
@@ -28051,7 +28051,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1320",
+      "source_location": "L1299",
       "weight": 1.0
     },
     {
@@ -28092,6 +28092,18 @@
     },
     {
       "source": "app_src_main_java_com_click_ui_settings_settingsscreen_settingsscreen",
+      "target": "app_src_main_java_com_click_ui_components_clickdialog_clickdialog",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
+      "source_location": "L1211",
+      "weight": 1.0
+    },
+    {
+      "source": "app_src_main_java_com_click_ui_settings_settingsscreen_settingsscreen",
       "target": "app_src_main_java_com_click_ui_theme_clicktheme_readmonetaccent",
       "relation": "calls",
       "_origin": "ast",
@@ -28100,18 +28112,6 @@
       "context": "call",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
       "source_location": "L123",
-      "weight": 1.0
-    },
-    {
-      "source": "app_src_main_java_com_click_ui_settings_settingsscreen_settingsscreen",
-      "target": "app_src_main_java_com_click_ui_components_clickdialog_clickdialog",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1232",
       "weight": 1.0
     },
     {
@@ -73168,7 +73168,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1375",
+      "source_location": "L1354",
       "weight": 1.0
     },
     {
@@ -73180,7 +73180,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1258",
+      "source_location": "L1237",
       "weight": 1.0
     },
     {
@@ -73192,7 +73192,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1386",
+      "source_location": "L1365",
       "weight": 1.0
     },
     {
@@ -73204,7 +73204,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1386",
+      "source_location": "L1365",
       "weight": 1.0
     },
     {
@@ -77465,7 +77465,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1258",
+      "source_location": "L1237",
       "weight": 1.0
     },
     {
@@ -77476,7 +77476,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1375",
+      "source_location": "L1354",
       "weight": 1.0
     },
     {
@@ -77487,7 +77487,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1381",
+      "source_location": "L1360",
       "weight": 1.0
     },
     {
@@ -77498,7 +77498,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1386",
+      "source_location": "L1365",
       "weight": 1.0
     },
     {
@@ -77509,7 +77509,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/src/main/java/com/click/ui/settings/SettingsScreen.kt",
-      "source_location": "L1397",
+      "source_location": "L1376",
       "weight": 1.0
     },
     {
@@ -84654,5 +84654,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "294570445a20c1af3056800860a963ad2388c8d2"
+  "built_at_commit": "166bac291fbf1ae5ed0e6b21ae76a580d33e880f"
 }

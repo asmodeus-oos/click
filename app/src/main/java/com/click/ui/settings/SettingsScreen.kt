@@ -1200,27 +1200,6 @@ fun SettingsScreen(
                             value = "Zero Trackers · 100% Offline",
                         )
                     }
-
-                    SettingDivider()
-
-                    // Footer Specification Note
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        ClickText(
-                            text = "Build ${BuildConfig.VERSION_CODE}",
-                            type = Click.Typography.captionUpper.copy(size = 10.sp),
-                            fontFamily = GeistMonoFamily,
-                            color = ClickColors.textTertiary,
-                        )
-                        ClickText(
-                            text = "Independent Horological Craftsmanship",
-                            type = Click.Typography.captionUpper.copy(size = 10.sp),
-                            color = ClickColors.textTertiary,
-                        )
-                    }
                 }
             }
 

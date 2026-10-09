@@ -29,7 +29,7 @@ data class AlarmEntity(
     val enabled: Boolean = true,
     val ringtoneUri: String? = null,
     val vibrate: Boolean = true,
-    val snoozeMinutes: Int = 10,
+    val snoozeMinutes: Int = 5,
     val createdAt: Long = System.currentTimeMillis(),
     val volumeRampSec: Int = 0,
     val vibration: String = "standard",

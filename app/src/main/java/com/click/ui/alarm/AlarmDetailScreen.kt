@@ -813,7 +813,7 @@ private fun AlarmDetailContent(
                 ClickToggle(
                     checked = snoozeEnabled,
                     onCheckedChange = { on ->
-                        snoozeMin = if (on) 10 else 0
+                        snoozeMin = if (on) 5 else 0
                     },
                     label = "Allow Snooze",
                 )

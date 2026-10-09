@@ -83,7 +83,7 @@ class AlarmEngineTest {
         assertEquals(30, alarm.minute)
         assertEquals(0, alarm.daysBitmask)
         assertTrue(alarm.enabled)
-        assertEquals(10, alarm.snoozeMinutes)
+        assertEquals(5, alarm.snoozeMinutes)
         assertEquals(0, alarm.volumeRampSec)
         assertEquals("standard", alarm.vibration)
         assertEquals("none", alarm.challenge)

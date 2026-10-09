@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/Release-v1.0.2-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/v1.0.2)
+[![Version](https://img.shields.io/badge/Release-v1.0.3-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/1.0.3)
 [![Android](https://img.shields.io/badge/Android-13%20to%2016-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF.svg?style=for-the-badge&logo=kotlin)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose-Foundation%20(Zero%20M3)-4285F4.svg?style=for-the-badge&logo=jetpackcompose)](https://developer.android.com/jetpack/compose)
