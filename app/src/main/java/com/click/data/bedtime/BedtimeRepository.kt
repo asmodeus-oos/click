@@ -53,6 +53,7 @@ class BedtimeRepository @Inject constructor(
         val ZEN_STRICT_LOCK = booleanPreferencesKey("zen_strict_lock_enabled")
         val ZEN_SOUNDSCAPE = stringPreferencesKey("zen_soundscape")
         val ZEN_BREATHE_ENABLED = booleanPreferencesKey("zen_breathe_enabled")
+        val ZEN_AUTO_TRANSITION = booleanPreferencesKey("zen_auto_transition_to_sleep")
         val ZEN_TOTAL_MINUTES = intPreferencesKey("zen_total_minutes")
     }
 
@@ -109,6 +110,9 @@ class BedtimeRepository @Inject constructor(
 
     private val _zenBreatheEnabled = MutableStateFlow(fastPrefs.getBoolean("zen_breathe_enabled", true))
     val zenBreatheEnabled: StateFlow<Boolean> = _zenBreatheEnabled.asStateFlow()
+
+    private val _zenAutoTransition = MutableStateFlow(fastPrefs.getBoolean("zen_auto_transition_to_sleep", true))
+    val zenAutoTransition: StateFlow<Boolean> = _zenAutoTransition.asStateFlow()
 
     private val _zenTotalMinutes = MutableStateFlow(fastPrefs.getInt("zen_total_minutes", 0))
     val zenTotalMinutes: StateFlow<Int> = _zenTotalMinutes.asStateFlow()
@@ -242,6 +246,12 @@ class BedtimeRepository @Inject constructor(
         _zenBreatheEnabled.value = enabled
         fastPrefs.edit().putBoolean("zen_breathe_enabled", enabled).apply()
         store.edit { it[Keys.ZEN_BREATHE_ENABLED] = enabled }
+    }
+
+    suspend fun setZenAutoTransition(enabled: Boolean) {
+        _zenAutoTransition.value = enabled
+        fastPrefs.edit().putBoolean("zen_auto_transition_to_sleep", enabled).apply()
+        store.edit { it[Keys.ZEN_AUTO_TRANSITION] = enabled }
     }
 
     suspend fun logCompletedZenSession(minutes: Int) {

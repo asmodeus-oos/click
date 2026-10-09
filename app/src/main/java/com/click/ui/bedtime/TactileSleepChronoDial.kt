@@ -1,14 +1,18 @@
 package com.click.ui.bedtime
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -129,7 +133,11 @@ fun TactileSleepChronoDial(
                             val (h, m) = BedtimeMath.timeForAngle(angle, snapMinutes = 5)
 
                             if (m != lastHapticMinute) {
-                                ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                if (m % 15 == 0) {
+                                    ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                } else {
+                                    ClickFx.perform(haptics, Click.Feedback.TICK)
+                                }
                                 lastHapticMinute = m
                             }
 
@@ -284,22 +292,25 @@ fun TactileSleepChronoDial(
                 color = ClickColors.textSecondary,
             )
             Spacer(Modifier.height(6.dp))
-            // Goal indicator badge
-            val goalText = when {
-                goalDelta == 0 -> "Meets target"
-                goalDelta > 0 -> "+${goalDelta}m over target"
-                else -> "${goalDelta}m deficit"
+
+            // Ultradian 90-minute sleep cycle indicator
+            val isOptimalCycle = BedtimeMath.isOptimalCycleWake(sleepDuration)
+            val cycleText = BedtimeMath.formatSleepCycles(sleepDuration)
+            val cycleColor = if (isOptimalCycle) Color(0xFF10B981) else Color(0xFFF59E0B)
+
+            Box(
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .background(cycleColor.copy(alpha = 0.15f))
+                    .padding(horizontal = 10.dp, vertical = 3.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                ClickText(
+                    text = cycleText,
+                    type = Click.Typography.captionUpper.copy(size = 9.sp),
+                    color = cycleColor,
+                )
             }
-            val goalColor = when {
-                goalDelta >= 0 -> Color(0xFF10B981) // Emerald
-                goalDelta >= -30 -> Color(0xFFF59E0B) // Amber
-                else -> Color(0xFFEF4444) // Coral red
-            }
-            ClickText(
-                text = goalText,
-                type = Click.Typography.captionUpper,
-                color = goalColor,
-            )
         }
     }
 }

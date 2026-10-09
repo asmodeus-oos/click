@@ -46,6 +46,7 @@ class BedtimeViewModel @Inject constructor(
     val zenStrictLock = repo.zenStrictLock
     val zenSoundscape = repo.zenSoundscape
     val zenBreatheEnabled = repo.zenBreatheEnabled
+    val zenAutoTransition = repo.zenAutoTransition
     val zenTotalMinutes = repo.zenTotalMinutes
     val use24h = settings.use24h
 
@@ -200,6 +201,12 @@ class BedtimeViewModel @Inject constructor(
     fun setZenBreatheEnabled(enabled: Boolean) {
         viewModelScope.launch {
             repo.setZenBreatheEnabled(enabled)
+        }
+    }
+
+    fun setZenAutoTransition(enabled: Boolean) {
+        viewModelScope.launch {
+            repo.setZenAutoTransition(enabled)
         }
     }
 

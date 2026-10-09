@@ -133,4 +133,36 @@ object BedtimeMath {
             current >= bed || current < wake
         }
     }
+
+    /**
+     * Calculates the exact number of Ultradian 90-minute sleep cycles.
+     * Human sleep architecture naturally cycles through NREM and REM stages every ~90 minutes.
+     */
+    fun sleepCycles(minutes: Int): Float {
+        return minutes / 90.0f
+    }
+
+    /**
+     * Checks if a sleep duration lands within an optimal wake window (within 12 minutes of a full cycle boundary).
+     */
+    fun isOptimalCycleWake(minutes: Int): Boolean {
+        if (minutes < 90) return false
+        val remainder = minutes % 90
+        return remainder <= 12 || remainder >= 78
+    }
+
+    /**
+     * Formats the Ultradian sleep cycle analysis string.
+     */
+    fun formatSleepCycles(minutes: Int): String {
+        val cycles = minutes / 90f
+        val full = (minutes + 12) / 90
+        return if (isOptimalCycleWake(minutes)) {
+            "$full CYCLES · OPTIMAL WAKE"
+        } else {
+            val rounded = (cycles * 10).roundToInt() / 10f
+            "${rounded} CYCLES · MID-CYCLE"
+        }
+    }
 }
+

@@ -96,4 +96,22 @@ class BedtimeMathTest {
         assertFalse(BedtimeMath.isSleepWindowActive(12, 0, 23, 0, 7, 0))
         assertFalse(BedtimeMath.isSleepWindowActive(22, 59, 23, 0, 7, 0))
     }
+
+    @Test
+    fun ultradianSleepCycles_evaluatesOptimalAndMidCycle() {
+        // 450 mins = 7.5 hrs = exactly 5 cycles
+        assertEquals(5.0f, BedtimeMath.sleepCycles(450), 0.01f)
+        assertTrue(BedtimeMath.isOptimalCycleWake(450))
+        assertEquals("5 CYCLES · OPTIMAL WAKE", BedtimeMath.formatSleepCycles(450))
+
+        // 360 mins = 6.0 hrs = exactly 4 cycles
+        assertEquals(4.0f, BedtimeMath.sleepCycles(360), 0.01f)
+        assertTrue(BedtimeMath.isOptimalCycleWake(360))
+        assertEquals("4 CYCLES · OPTIMAL WAKE", BedtimeMath.formatSleepCycles(360))
+
+        // 495 mins = 8.25 hrs = 5.5 cycles (mid-cycle wake risk)
+        assertEquals(5.5f, BedtimeMath.sleepCycles(495), 0.01f)
+        assertFalse(BedtimeMath.isOptimalCycleWake(495))
+        assertEquals("5.5 CYCLES · MID-CYCLE", BedtimeMath.formatSleepCycles(495))
+    }
 }

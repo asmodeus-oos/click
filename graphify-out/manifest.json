@@ -6,9 +6,9 @@
     "semantic_hash": "e118986f9ff8de9cd50f476bf69440ee"
   },
   "app/build.gradle.kts": {
-    "mtime": 1791571809.8382308,
-    "seen": 1791572244.1915262,
-    "ast_hash": "fc455ccb7ff2d4d7cb0ae1671362736f",
+    "mtime": 1791573458.9388888,
+    "seen": 1791573913.9628599,
+    "ast_hash": "fc4337faf198d7ad5da814a1e58c5af0",
     "semantic_hash": ""
   },
   "app/schemas/com.click.data.db.ClickDatabase/1.json": {
@@ -234,9 +234,9 @@
     "semantic_hash": "10925b26e1a58896423689fb6c2ff138"
   },
   "app/src/main/java/com/click/nav/ClickDestinations.kt": {
-    "mtime": 1791571049.4717455,
-    "seen": 1791572244.1916409,
-    "ast_hash": "8eadf2664eb29b950f7a7c19cc214317",
+    "mtime": 1791572743.0096958,
+    "seen": 1791573913.9629858,
+    "ast_hash": "b21125802f3600fbc17b2e27c45685bc",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/nav/ClickHeader.kt": {
@@ -246,9 +246,9 @@
     "semantic_hash": "7cced1aabd361b6012c5c31eddd62cc9"
   },
   "app/src/main/java/com/click/nav/ClickNavHost.kt": {
-    "mtime": 1791571461.658483,
-    "seen": 1791572244.1916456,
-    "ast_hash": "05902892a6a3233c1d9755fb074ba234",
+    "mtime": 1791572825.199777,
+    "seen": 1791573913.962991,
+    "ast_hash": "53a2fc2be14a8c66fee2adf87b66a876",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/nav/ClickPress.kt": {
@@ -444,9 +444,9 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/ui/components/DotMatrix.kt": {
-    "mtime": 1791549989.0416281,
-    "seen": 1791550821.8889835,
-    "ast_hash": "40158bad277496ca61ec109e358f3c8e",
+    "mtime": 1791573415.0846934,
+    "seen": 1791573913.9630969,
+    "ast_hash": "c70de90f870a3dd433ce4069d358dabb",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/ui/components/ReorderableColumn.kt": {
@@ -762,45 +762,45 @@
     "semantic_hash": "7170194044b4abf9373ec1708a01ab45"
   },
   "app/src/main/java/com/click/bedtime/BedtimeMath.kt": {
-    "mtime": 1791543253.7870727,
-    "seen": 1791544468.462401,
-    "ast_hash": "466ed801186a1f86c45dc465e80cca14",
+    "mtime": 1791572626.7788706,
+    "seen": 1791573913.962926,
+    "ast_hash": "d036a41a77529d1048812355f20b631f",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/data/bedtime/BedtimeRepository.kt": {
-    "mtime": 1791571153.0192263,
-    "seen": 1791572244.191594,
-    "ast_hash": "cce2fd0fa0a24c41c824f158e5730cbd",
+    "mtime": 1791572789.3283389,
+    "seen": 1791573913.9629347,
+    "ast_hash": "110fb67df8fbf939f0439ea3e8808dd8",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/ui/bedtime/BedtimeScreen.kt": {
-    "mtime": 1791571447.1798606,
-    "seen": 1791572244.1917002,
-    "ast_hash": "9f5d9092bc60975d2098b673be75c90e",
+    "mtime": 1791572896.1428668,
+    "seen": 1791573913.96305,
+    "ast_hash": "cd34a0a673bffd61762a64ceff89f4af",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/ui/bedtime/BedtimeViewModel.kt": {
-    "mtime": 1791571201.553222,
-    "seen": 1791572244.1917028,
-    "ast_hash": "b69ffeae8d74c4a13c29fff413e33477",
+    "mtime": 1791572808.696384,
+    "seen": 1791573913.9630527,
+    "ast_hash": "57eb024abf65ef13bc47f80cb873bdaf",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/ui/bedtime/NightstandClockScreen.kt": {
-    "mtime": 1791571576.0848272,
-    "seen": 1791572244.1917048,
-    "ast_hash": "d0e540962fadcbbffad843f454aacb30",
+    "mtime": 1791573451.178211,
+    "seen": 1791573913.9630551,
+    "ast_hash": "d33f9f320a65f31e28f925fa9e9299c2",
     "semantic_hash": ""
   },
   "app/src/main/java/com/click/ui/bedtime/TactileSleepChronoDial.kt": {
-    "mtime": 1791556109.821314,
-    "seen": 1791556952.71937,
-    "ast_hash": "7c5a465f088479cf4425a9fcd3400f1c",
+    "mtime": 1791573141.2815711,
+    "seen": 1791573913.963058,
+    "ast_hash": "27944d6f1a8e4b47abd12db42c9868e5",
     "semantic_hash": ""
   },
   "app/src/test/java/com/click/BedtimeMathTest.kt": {
-    "mtime": 1791543737.0821056,
-    "seen": 1791544468.4626586,
-    "ast_hash": "2a554a5eaf84f8feffb99e13f66b49e7",
+    "mtime": 1791573003.2483723,
+    "seen": 1791573913.96318,
+    "ast_hash": "24d5648a8de19bfa904d36163267b66f",
     "semantic_hash": ""
   },
   ".agents/skills/click-design/SKILL.md": {
@@ -822,9 +822,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1791571859.1342328,
-    "seen": 1791572244.1918914,
-    "ast_hash": "038cbae57e2529effd492d888e4d61ac",
+    "mtime": 1791573526.5262258,
+    "seen": 1791573913.96326,
+    "ast_hash": "9dd2b478bc233e75157c1fa6fe6cdc2b",
     "semantic_hash": ""
   },
   "app/src/main/baselineProfiles/baseline-prof.txt": {
@@ -1290,9 +1290,9 @@
     "semantic_hash": ""
   },
   "scripts/package_release_artifacts.ps1": {
-    "mtime": 1791571821.4704442,
-    "seen": 1791572244.1918778,
-    "ast_hash": "ad47b2b5b2a347adec6c50b1b1c039bf",
+    "mtime": 1791573463.93837,
+    "seen": 1791573913.963245,
+    "ast_hash": "7734e38c2773bedb71f4a16d12bf8fa3",
     "semantic_hash": ""
   },
   "scripts/RELEASE_NOTES_v1.0.0.md": {

@@ -46,5 +46,6 @@ sealed interface ClickDestination {
         val zenDurationMinutes: Int = 0,
         val strictLock: Boolean = false,
         val soundscape: String = "",
+        val autoTransitionToSleep: Boolean = true,
     ) : ClickDestination
 }

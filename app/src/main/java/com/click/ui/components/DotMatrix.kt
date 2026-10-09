@@ -32,28 +32,33 @@ fun DotMatrixDigit(
     val cols = if (char == ':' || char == '.') 2 else 5
     val mask = if (char.code in 0..127) DOT_MASKS[char.code] else 0L
 
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val (dotRadius, stepX, stepY) = androidx.compose.runtime.remember(dotSize, dotSpacing, density) {
+        val r = with(density) { dotSize.toPx() / 2f }
+        val s = with(density) { (dotSize + dotSpacing).toPx() }
+        Triple(r, s, s)
+    }
+
+    val offsets = androidx.compose.runtime.remember(dotRadius, stepX, stepY, cols) {
+        Array(7 * cols) { i ->
+            val row = i / cols
+            val col = i % cols
+            Offset(col * stepX + dotRadius, row * stepY + dotRadius)
+        }
+    }
+
     Canvas(
         modifier = modifier
             .width((dotSize * cols) + (dotSpacing * (cols - 1)))
             .height((dotSize * 7) + (dotSpacing * 6)),
     ) {
-        val dotRadius = dotSize.toPx() / 2f
-        val stepX = (dotSize + dotSpacing).toPx()
-        val stepY = (dotSize + dotSpacing).toPx()
-
-        for (row in 0 until 7) {
-            val rowOffset = row * cols
-            val cy = row * stepY + dotRadius
-            for (col in 0 until cols) {
-                val isActive = (mask and (1L shl (rowOffset + col))) != 0L
-                val cx = col * stepX + dotRadius
-
-                drawCircle(
-                    color = if (isActive) activeColor else inactiveColor,
-                    radius = dotRadius,
-                    center = Offset(cx, cy),
-                )
-            }
+        for (i in 0 until (7 * cols)) {
+            val isActive = (mask and (1L shl i)) != 0L
+            drawCircle(
+                color = if (isActive) activeColor else inactiveColor,
+                radius = dotRadius,
+                center = offsets[i],
+            )
         }
     }
 }

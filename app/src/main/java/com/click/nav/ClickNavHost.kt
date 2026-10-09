@@ -134,12 +134,13 @@ fun ClickNavHost(
             com.click.ui.bedtime.BedtimeScreen(
                 onNavigateBack = { navController.popBackStack() },
                 onOpenNightstand = { navController.navigate(ClickDestination.Nightstand()) },
-                onOpenZen = { duration, strict, soundscape ->
+                onOpenZen = { duration, strict, soundscape, autoTransition ->
                     navController.navigate(
                         ClickDestination.Nightstand(
                             zenDurationMinutes = duration,
                             strictLock = strict,
                             soundscape = soundscape,
+                            autoTransitionToSleep = autoTransition,
                         )
                     )
                 },
@@ -166,6 +167,7 @@ fun ClickNavHost(
                 strictLock = route.strictLock,
                 soundscapeTrack = route.soundscape,
                 breatheEnabled = breatheEnabled,
+                autoTransitionToSleep = route.autoTransitionToSleep,
                 onZenComplete = { duration ->
                     bedtimeVm.logCompletedZenSession(duration)
                 },

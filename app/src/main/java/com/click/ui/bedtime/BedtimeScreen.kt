@@ -79,7 +79,7 @@ import kotlin.math.roundToInt
 fun BedtimeScreen(
     onNavigateBack: () -> Unit,
     onOpenNightstand: () -> Unit,
-    onOpenZen: (durationMinutes: Int, strictLock: Boolean, soundscapeTrack: String) -> Unit = { _, _, _ -> },
+    onOpenZen: (durationMinutes: Int, strictLock: Boolean, soundscapeTrack: String, autoTransition: Boolean) -> Unit = { _, _, _, _ -> },
     viewModel: BedtimeViewModel = hiltViewModel(),
     modifier: Modifier = Modifier,
 ) {
@@ -105,6 +105,7 @@ fun BedtimeScreen(
     val zenStrictLock by viewModel.zenStrictLock.collectAsState()
     val zenSoundscape by viewModel.zenSoundscape.collectAsState()
     val zenBreatheEnabled by viewModel.zenBreatheEnabled.collectAsState()
+    val zenAutoTransition by viewModel.zenAutoTransition.collectAsState()
     val zenTotalMinutes by viewModel.zenTotalMinutes.collectAsState()
     val use24h by viewModel.use24h.collectAsState()
 
@@ -601,13 +602,45 @@ fun BedtimeScreen(
                                 }
                             }
 
+                            // Circadian Wind-Down Bridge Toggle
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                            ) {
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                                ) {
+                                    ClickText(
+                                        text = "Circadian Wind-Down Bridge",
+                                        type = Click.Typography.body.copy(size = 15.sp),
+                                        color = ClickColors.text,
+                                    )
+                                    ClickText(
+                                        text = "Smoothly transitions directly into bedside nightstand clock when focus ends.",
+                                        type = Click.Typography.captionUpper.copy(size = 11.sp),
+                                        color = ClickColors.textMuted,
+                                    )
+                                }
+                                Spacer(Modifier.width(12.dp))
+                                TactileSwitch(
+                                    checked = zenAutoTransition,
+                                    onCheckedChange = {
+                                        ClickFx.perform(haptics, Click.Feedback.COMMIT)
+                                        viewModel.setZenAutoTransition(it)
+                                    },
+                                    activeColor = ClickColors.accent,
+                                )
+                            }
+
                             Spacer(Modifier.height(4.dp))
 
                             // Enter Zen Sanctuary Button-in-Button CTA
                             ButtonInButton(
                                 text = "Begin Zen Sanctuary (${zenDurationMinutes}m)",
                                 onClick = {
-                                    onOpenZen(zenDurationMinutes, zenStrictLock, zenSoundscape)
+                                    onOpenZen(zenDurationMinutes, zenStrictLock, zenSoundscape, zenAutoTransition)
                                 },
                                 modifier = Modifier.fillMaxWidth(),
                                 innerDiscColor = ClickColors.accent,
@@ -728,8 +761,15 @@ fun BedtimeScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                listOf(7.0f, 7.5f, 8.0f, 8.5f, 9.0f).forEach { hours ->
+                                listOf(6.0f, 7.0f, 7.5f, 8.0f, 9.0f).forEach { hours ->
                                     val isSelected = (targetHours * 10).roundToInt() == (hours * 10).roundToInt()
+                                    val cycleHint = when (hours) {
+                                        6.0f -> "4c"
+                                        7.5f -> "5c"
+                                        9.0f -> "6c"
+                                        else -> null
+                                    }
+                                    val label = if (cycleHint != null) "${hours}h ($cycleHint)" else "${hours}h"
                                     Box(
                                         modifier = Modifier
                                             .clip(CircleShape)
@@ -739,12 +779,12 @@ fun BedtimeScreen(
                                                 ClickFx.perform(haptics, Click.Feedback.SNAP)
                                                 viewModel.setTargetSleepHours(hours)
                                             }
-                                            .padding(horizontal = 14.dp, vertical = 7.dp),
+                                            .padding(horizontal = 10.dp, vertical = 7.dp),
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         ClickText(
-                                            text = "${hours}h",
-                                            type = Click.Typography.captionUpper.copy(size = 11.sp),
+                                            text = label,
+                                            type = Click.Typography.captionUpper.copy(size = 10.sp),
                                             color = if (isSelected) ClickColors.accent else ClickColors.textSecondary,
                                         )
                                     }

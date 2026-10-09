@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/Release-v1.0.4-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/1.0.4)
+[![Version](https://img.shields.io/badge/Release-v1.0.5-FF5500.svg?style=for-the-badge)](https://github.com/asmodeus-oos/click/releases/tag/1.0.5)
 [![Android](https://img.shields.io/badge/Android-13%20to%2016-green.svg?style=for-the-badge&logo=android)](https://developer.android.com)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF.svg?style=for-the-badge&logo=kotlin)](https://kotlinlang.org)
 [![Compose](https://img.shields.io/badge/Compose-Foundation%20(Zero%20M3)-4285F4.svg?style=for-the-badge&logo=jetpackcompose)](https://developer.android.com/jetpack/compose)
@@ -47,13 +47,17 @@
 - **Custom Tone & Soundscape Engine**: Bundled gentle waking chimes and tactile bells with audio focus handling and loop stabilization.
 - **Tactile Dismissal & Snooze**: Responsive gestures with haptic feedback curves and swipe-to-dismiss physics.
 
-### 3. Bedtime & Zen Focus Sanctuary
-- **Tactile 24-Hour Circular Dial**: Dual-thumb circular instrument with dedicated nocturnal Moon Pin (Bedtime) and solar Sun Pin (Wake-up).
+### 3. Bedtime & Zen Focus Sanctuary (Zenith Architecture)
+- **Tactile 24-Hour Circular Dial**: Dual-thumb circular instrument with dedicated nocturnal Moon Pin (Bedtime) and solar Sun Pin (Wake-up) featuring 15-minute mechanical bezel detents (`SNAP` on quarters, `TICK` on 5-min intervals).
+- **Ultradian 90-Minute Sleep Architecture**: Clinical sleep cycle calculation engine displaying exact cycles (e.g. `5.0 cycles`, `7h 30m`) with color-coded optimal sleep architecture indicators and 6.0h / 7.5h / 9.0h quick targets.
 - **Active Sleep Arc**: Radial illuminated sweep gradient reflecting active sleep duration with real-time target deficit/surplus indicators.
 - **Zen Focus Sanctuary (OnePlus/OPPO Synthesis)**: Bedtime mode seamlessly swallows deep focus capabilities into a unified circadian recovery sanctuary.
 - **Schelling Irreversible Commitment Lock**: Emulates OnePlus Zen Mode strictness with standard Android safety: exits require a 3-second continuous tactile hold with progressive haptic steps, eliminating impulsive distraction loops.
-- **Resonant 4s / 4s Autonomic Breathing Pulse**: Real-time synchronized expanding/contracting breathing halo to stimulate parasympathetic vagal tone and heart-rate variability.
-- **Procedural Ambient Soundscapes**: 4 zero-allocation local PCM soundscapes (*Alpha Waves [Ocean]*, *108Hz Delta Drone [Deep Space]*, *Forest Rain [Shinrin-yoku]*, *60 BPM Lever Horology*).
+- **Closed-Eye Haptic Breathing Metronome**: Eyes-closed wind-down metronome delivering a crisp `SNAP` at inhale crests and a gentle `TICK` at exhale troughs during the 4s / 4s resonant cycle.
+- **Synesthetic Atmospheric Halos**: Real-time soundscape-reactive chromatic resonance mapping—Electric Cyan (*Ocean Waves*), Deep Violet (*108Hz Delta Drone*), Emerald (*Forest Rain*), Vermilion (*60 BPM Lever Horology*), and White (*Silent Void*).
+- **Acoustic Lifecycle Management**: 2.5s exponential ramp-in for all soundscapes, 3.0s smooth fade-out, resonant `zen_bell` completion chime, and Android AudioFocus lifecycle arbitration.
+- **Dual Chrono-Display & Wall Clock Peek**: Tap the LED DotMatrix digits in Zen mode to fluidly flip between active countdown remaining and real-time 24h wall clock.
+- **The Circadian Bridge (Auto-Transition)**: Seamless auto-transition pipeline that quietly drops from active Zen Focus directly into the bedside OLED Nightstand Clock 4.5 seconds after session conclusion.
 - **Mindful Focus Analytics**: Tracks cumulative minutes spent in sanctuary with post-session reflection cards.
 - **System Do Not Disturb (DND) Integration**: Direct integration with system interruption policy filters (`Priority Only` or `Alarms Only`).
 
@@ -99,6 +103,9 @@ Click has undergone deep frame-by-frame optimization to guarantee a consistent *
 ├────────────────────────────────┼───────────────────────────────────────┤
 │ Format DateFormatSymbols       │ Direct AM/PM string symbol indexing   │
 │                                │ • Replaces heavy SimpleDateFormat     │
+├────────────────────────────────┼───────────────────────────────────────┤
+│ Zero-Heap 120Hz DotMatrix Draw │ Precomputed static Offset tables      │
+│                                │ • 0 per-frame Offset object allocations│
 └────────────────────────────────┴───────────────────────────────────────┘
 ```
 

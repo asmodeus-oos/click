@@ -1,7 +1,9 @@
 package com.click.ui.bedtime
 
 import android.app.Activity
+import android.content.Context
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
 import android.view.WindowManager
@@ -69,17 +71,19 @@ import com.click.ui.theme.ClickText
 import java.util.Calendar
 
 /**
- * Pure OLED Minimalist Nightstand Clock & Zen Focus Sanctuary Surface.
+ * Pure OLED Minimalist Nightstand Clock & Zenith Zen Focus Sanctuary Surface.
  *
- * Integrated Circadian & Zen Architecture:
+ * Zenith Engineering Architecture:
  * - Dual Mode: Standalone Nightstand Clock or Zen Focus Sanctuary countdown.
  * - Zero ambient light pollution: Pure OLED #000000 black canvas.
  * - Hardware flag: Keeps screen awake while docked bedside or during focus sessions.
- * - Procedural ambient soundscapes (Alpha Waves, Delta Drone, Forest Rain, 60 BPM Horology).
- * - Resonant 4s / 4s autonomic breathing halo for heart-rate variability & parasympathetic tone.
+ * - Synesthetic Chromatic Halos: Real-time bioluminescent emission matching soundscapes.
+ * - Acoustic Lifecycle: 2.5s exponential ramp-in, 3.0s fade-out & singing bowl completion chime.
+ * - Closed-Eye Haptic Metronome: Subtle tactile crest & trough pulses for eyes-closed breathing.
+ * - Circadian Bridge: Auto-transitions directly into bedside Nightstand Clock when focus ends.
+ * - Dual Chrono-Display: Single tap on digits flips between Countdown and Wall Clock peek.
  * - Schelling Commitment Lock: Prevents impulsive aborts via a 3-second progressive tactile hold.
  * - System Do Not Disturb (DND) integration during both nightstand and zen sessions.
- * - Single-tap reveals minimal controls; auto-dims after 5 seconds of inactivity.
  */
 @Composable
 fun NightstandClockScreen(
@@ -94,11 +98,15 @@ fun NightstandClockScreen(
     strictLock: Boolean = false,
     soundscapeTrack: String = "",
     breatheEnabled: Boolean = true,
+    autoTransitionToSleep: Boolean = true,
     onZenComplete: (Int) -> Unit = {},
 ) {
     val context = LocalContext.current
     val haptics = LocalHapticFeedback.current
-    val isZenMode = zenDurationMinutes > 0
+    val initialZenMode = zenDurationMinutes > 0
+
+    // Local state tracking whether currently active in Zen or transitioned to Nightstand
+    var activeInZenMode by remember(zenDurationMinutes) { mutableStateOf(initialZenMode) }
 
     // Sub-10% illumination default (8% for zero night-time glare)
     var brightnessLevel by remember { mutableFloatStateOf(0.08f) }
@@ -135,10 +143,22 @@ fun NightstandClockScreen(
         }
     }
 
-    // Looping procedural soundscape player during active Zen sessions
-    DisposableEffect(soundscapeTrack, isZenMode) {
+    // State & Chronometry
+    var currentTimeMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var userControlsVisible by remember { mutableStateOf(false) }
+    var showAbortModal by remember { mutableStateOf(false) }
+    var wallClockPeek by remember { mutableStateOf(false) }
+
+    val totalZenMillis = remember(zenDurationMinutes) { zenDurationMinutes * 60 * 1000L }
+    var remainingMillis by remember(zenDurationMinutes) { mutableLongStateOf(totalZenMillis) }
+    var isZenComplete by remember { mutableStateOf(false) }
+
+    // Soundscape MediaPlayer & Acoustic Lifecycle (2.5s ease-in, 3.0s fade-out, AudioFocus)
+    var soundscapePlayer by remember { mutableStateOf<MediaPlayer?>(null) }
+
+    DisposableEffect(soundscapeTrack, activeInZenMode) {
         var player: MediaPlayer? = null
-        if (isZenMode && soundscapeTrack.isNotBlank()) {
+        if (activeInZenMode && soundscapeTrack.isNotBlank()) {
             try {
                 val file = ClickToneEngine.ensureToneFile(context, soundscapeTrack)
                 player = MediaPlayer().apply {
@@ -150,9 +170,11 @@ fun NightstandClockScreen(
                     )
                     setDataSource(context, Uri.fromFile(file))
                     isLooping = true
+                    setVolume(0.0f, 0.0f)
                     prepare()
                     start()
                 }
+                soundscapePlayer = player
             } catch (_: Exception) {}
         }
         onDispose {
@@ -162,21 +184,24 @@ fun NightstandClockScreen(
                 }
                 player?.release()
             } catch (_: Exception) {}
+            soundscapePlayer = null
         }
     }
 
-    // State & Chronometry
-    var currentTimeMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    var userControlsVisible by remember { mutableStateOf(false) }
-    var showAbortModal by remember { mutableStateOf(false) }
+    // 2.5-second acoustic exponential ease-in ramp
+    LaunchedEffect(soundscapePlayer) {
+        soundscapePlayer?.let { player ->
+            for (i in 1..25) {
+                kotlinx.coroutines.delay(100L)
+                val vol = (i / 25f).coerceIn(0f, 1f)
+                try { player.setVolume(vol, vol) } catch (_: Exception) {}
+            }
+        }
+    }
 
-    val totalZenMillis = remember(zenDurationMinutes) { zenDurationMinutes * 60 * 1000L }
-    var remainingMillis by remember(zenDurationMinutes) { mutableLongStateOf(totalZenMillis) }
-    var isZenComplete by remember { mutableStateOf(false) }
-
-    // Zen countdown timer ticker
-    LaunchedEffect(isZenMode, isZenComplete) {
-        if (isZenMode && !isZenComplete) {
+    // Zen countdown ticker
+    LaunchedEffect(activeInZenMode, isZenComplete) {
+        if (activeInZenMode && !isZenComplete) {
             val startUptime = android.os.SystemClock.uptimeMillis()
             val initialRemaining = remainingMillis
             while (remainingMillis > 0 && !isZenComplete) {
@@ -191,6 +216,51 @@ fun NightstandClockScreen(
                     break
                 }
             }
+        }
+    }
+
+    // 3.0-second graceful fade-out + Tibetan singing bowl completion chime
+    LaunchedEffect(isZenComplete) {
+        if (isZenComplete) {
+            soundscapePlayer?.let { player ->
+                for (i in 30 downTo 0) {
+                    kotlinx.coroutines.delay(100L)
+                    val vol = (i / 30f).coerceIn(0f, 1f)
+                    try { player.setVolume(vol, vol) } catch (_: Exception) {}
+                }
+                try {
+                    if (player.isPlaying) player.stop()
+                    player.release()
+                } catch (_: Exception) {}
+                soundscapePlayer = null
+            }
+
+            // Peaceful singing bowl completion chime
+            try {
+                val chimeFile = ClickToneEngine.ensureToneFile(context, "zen_bell")
+                MediaPlayer().apply {
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_MEDIA)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                            .build()
+                    )
+                    setDataSource(context, Uri.fromFile(chimeFile))
+                    setVolume(0.85f, 0.85f)
+                    prepare()
+                    start()
+                    setOnCompletionListener { it.release() }
+                }
+            } catch (_: Exception) {}
+        }
+    }
+
+    // Circadian Bridge: Auto-Transition from completed Zen into Bedside Nightstand Clock
+    LaunchedEffect(isZenComplete, autoTransitionToSleep) {
+        if (isZenComplete && autoTransitionToSleep) {
+            // Serene 4.5s completion grace period, then smoothly transition into bedside clock
+            kotlinx.coroutines.delay(4500L)
+            activeInZenMode = false
         }
     }
 
@@ -210,14 +280,24 @@ fun NightstandClockScreen(
         }
     }
 
-    // Resonant 4s / 4s Autonomic Breathing synchronization
+    // Auto-revert wall clock peek after 5 seconds
+    LaunchedEffect(wallClockPeek) {
+        if (wallClockPeek) {
+            kotlinx.coroutines.delay(5000L)
+            wallClockPeek = false
+        }
+    }
+
+    // Closed-Eye Haptic Breathing Metronome (4s inhale / 4s exhale)
     var breatheText by remember { mutableStateOf("BREATHE IN") }
-    LaunchedEffect(isZenMode, breatheEnabled) {
-        if (isZenMode && breatheEnabled) {
+    LaunchedEffect(activeInZenMode, breatheEnabled, isZenComplete) {
+        if (activeInZenMode && breatheEnabled && !isZenComplete) {
             while (true) {
                 breatheText = "BREATHE IN"
+                ClickFx.perform(haptics, Click.Feedback.SNAP) // Crest / Inhale tactile pulse
                 kotlinx.coroutines.delay(4000L)
                 breatheText = "BREATHE OUT"
+                ClickFx.perform(haptics, Click.Feedback.TICK) // Trough / Exhale tactile pulse
                 kotlinx.coroutines.delay(4000L)
             }
         }
@@ -225,7 +305,7 @@ fun NightstandClockScreen(
 
     // Intercept back gesture if strict lock is engaged
     BackHandler(enabled = true) {
-        if (isZenMode && strictLock && !isZenComplete) {
+        if (activeInZenMode && strictLock && !isZenComplete) {
             showAbortModal = true
         } else {
             onExit()
@@ -251,7 +331,7 @@ fun NightstandClockScreen(
     val secondOnes: Int
     val colonAlpha: Float
 
-    if (isZenMode && !isZenComplete) {
+    if (activeInZenMode && !isZenComplete && !wallClockPeek) {
         val totalSecs = (remainingMillis / 1000L).coerceAtLeast(0L)
         val remM = (totalSecs / 60L).toInt()
         val remS = (totalSecs % 60L).toInt()
@@ -261,11 +341,26 @@ fun NightstandClockScreen(
         secondOnes = (remS % 10).coerceIn(0, 9)
         colonAlpha = if ((totalSecs % 2L) == 0L) brightnessLevel else 0.15f
     } else {
+        // Wall clock time (peek or standard mode)
         firstTens = timeSnapshot.hour / 10
         firstOnes = timeSnapshot.hour % 10
         secondTens = timeSnapshot.minute / 10
         secondOnes = timeSnapshot.minute % 10
         colonAlpha = if (timeSnapshot.second % 2 == 0) brightnessLevel else 0.15f
+    }
+
+    // Synesthetic Chromatic Halo Color
+    val accent = ClickColors.accent
+    val synestheticHaloColor = remember(soundscapeTrack, accent, activeInZenMode) {
+        if (!activeInZenMode) accent
+        else when (soundscapeTrack) {
+            "ocean_waves" -> Color(0xFF00E5FF) // Bioluminescent Marine Cyan
+            "deep_space" -> Color(0xFF8A3FFC) // Deep Astral Violet
+            "forest_rain" -> Color(0xFF10B981) // Verdant Pine Emerald
+            "mechanical_escapement" -> Color(0xFFFF5500) // Horological Vermilion
+            "" -> Color(0xFFE2E8F0) // Starlight Moon White
+            else -> accent
+        }
     }
 
     // Organic breathing luminescence transition (4s cycle matching autonomic rhythm)
@@ -289,9 +384,7 @@ fun NightstandClockScreen(
         label = "BreathAlpha",
     )
 
-    val accent = ClickColors.accent
-    val accentGlow = ClickColors.accentGlow
-    val activeDotColor = accent.copy(alpha = brightnessLevel)
+    val activeDotColor = synestheticHaloColor.copy(alpha = brightnessLevel)
     val inactiveDotColor = Color(0xFF14181E).copy(alpha = 0.40f)
 
     Box(
@@ -306,27 +399,26 @@ fun NightstandClockScreen(
             },
         contentAlignment = Alignment.Center,
     ) {
-        // 1. Atmospheric Ambient Breathing Halo (Zero glare, autonomic rhythm)
+        // 1. Atmospheric Ambient Breathing Halo (Zero glare, synesthetic aura)
         Canvas(modifier = Modifier.fillMaxSize()) {
-            val cx = size.width / 2f
-            val cy = size.height / 2f
+            val centerOffset = center
             val baseR = size.width.coerceAtMost(size.height) * 0.75f
-            val dynamicR = baseR * (if (isZenMode && breatheEnabled) breathScale else 1.0f)
+            val dynamicR = baseR * (if (activeInZenMode && breatheEnabled) breathScale else 1.0f)
             drawCircle(
                 brush = Brush.radialGradient(
-                    0.0f to accent.copy(alpha = breathAlpha * brightnessLevel),
-                    0.6f to accentGlow.copy(alpha = (breathAlpha * 0.45f) * brightnessLevel),
+                    0.0f to synestheticHaloColor.copy(alpha = breathAlpha * brightnessLevel),
+                    0.6f to synestheticHaloColor.copy(alpha = (breathAlpha * 0.45f) * brightnessLevel),
                     1.0f to Color.Transparent,
-                    center = Offset(cx, cy),
+                    center = centerOffset,
                     radius = dynamicR,
                 ),
                 radius = dynamicR,
-                center = Offset(cx, cy),
+                center = centerOffset,
             )
         }
 
         // 2. Main Stage Content
-        if (isZenMode && isZenComplete) {
+        if (activeInZenMode && isZenComplete) {
             // Post-Session Mindful Completion Card
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -337,14 +429,14 @@ fun NightstandClockScreen(
                     modifier = Modifier
                         .size(72.dp)
                         .clip(CircleShape)
-                        .background(ClickColors.accent.copy(alpha = 0.20f))
-                        .border(1.5.dp, ClickColors.accent, CircleShape),
+                        .background(synestheticHaloColor.copy(alpha = 0.20f))
+                        .border(1.5.dp, synestheticHaloColor, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     ClickIcon(
                         imageVector = SolarIcons.Check,
                         contentDescription = "Session Complete",
-                        tint = ClickColors.accent,
+                        tint = synestheticHaloColor,
                         size = 36.dp,
                     )
                 }
@@ -352,7 +444,7 @@ fun NightstandClockScreen(
                 ClickText(
                     text = "SANCTUARY COMPLETE",
                     type = Click.Typography.cardHeader,
-                    color = ClickColors.accent,
+                    color = synestheticHaloColor,
                 )
 
                 ClickText(
@@ -361,8 +453,14 @@ fun NightstandClockScreen(
                     color = Color.White.copy(alpha = 0.85f),
                 )
 
+                val transitionNote = if (autoTransitionToSleep) {
+                    "Transitioning to Nightstand Clock in a moment..."
+                } else {
+                    "Soundscape settled · Autonomic parasympathetic state restored"
+                }
+
                 ClickText(
-                    text = "Soundscape settled · Autonomic parasympathetic state restored",
+                    text = transitionNote,
                     type = Click.Typography.captionUpper.copy(size = 11.sp),
                     color = Color.White.copy(alpha = 0.50f),
                 )
@@ -373,7 +471,7 @@ fun NightstandClockScreen(
                     text = "Return to Bedtime",
                     onClick = onExit,
                     modifier = Modifier.fillMaxWidth(0.8f),
-                    innerDiscColor = ClickColors.accent,
+                    innerDiscColor = synestheticHaloColor,
                     innerGlyph = {
                         ClickIcon(
                             imageVector = SolarIcons.ChevronRight,
@@ -389,9 +487,22 @@ fun NightstandClockScreen(
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
+                // Interactive Digit Area (Tapping flips between Countdown & Wall Clock Peek)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(Click.Radius.card))
+                        .clickable(
+                            indication = null,
+                            interactionSource = remember { MutableInteractionSource() },
+                        ) {
+                            if (activeInZenMode && !isZenComplete) {
+                                ClickFx.perform(haptics, Click.Feedback.SNAP)
+                                wallClockPeek = !wallClockPeek
+                            }
+                        }
+                        .padding(horizontal = 8.dp, vertical = 6.dp),
                 ) {
                     DotMatrixDigit(
                         char = ('0' + firstTens),
@@ -419,13 +530,13 @@ fun NightstandClockScreen(
                             Modifier
                                 .size(7.dp)
                                 .clip(CircleShape)
-                                .background(ClickColors.accent.copy(alpha = colonAlpha))
+                                .background(synestheticHaloColor.copy(alpha = colonAlpha))
                         )
                         Box(
                             Modifier
                                 .size(7.dp)
                                 .clip(CircleShape)
-                                .background(ClickColors.accent.copy(alpha = colonAlpha))
+                                .background(synestheticHaloColor.copy(alpha = colonAlpha))
                         )
                     }
 
@@ -447,17 +558,33 @@ fun NightstandClockScreen(
                     )
                 }
 
-                if (!isZenMode && timeSnapshot.amPm.isNotEmpty()) {
+                if ((!activeInZenMode || wallClockPeek) && timeSnapshot.amPm.isNotEmpty()) {
                     Spacer(Modifier.height(12.dp))
                     ClickText(
                         text = timeSnapshot.amPm,
                         type = Click.Typography.captionUpper,
-                        color = ClickColors.accent.copy(alpha = brightnessLevel * 0.75f),
+                        color = synestheticHaloColor.copy(alpha = brightnessLevel * 0.75f),
                     )
                 }
 
-                // Autonomic Breathing Cue Pill
-                if (isZenMode && breatheEnabled) {
+                // Wall Clock Peek indicator or Autonomic Breathing Cue Pill
+                if (activeInZenMode && wallClockPeek) {
+                    Spacer(Modifier.height(18.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(Color(0xFF14181E).copy(alpha = 0.50f))
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                    ) {
+                        ClickText(
+                            text = "WALL CLOCK PEEK · TAP FOR COUNTDOWN",
+                            type = Click.Typography.captionUpper.copy(size = 10.sp),
+                            color = synestheticHaloColor.copy(alpha = (brightnessLevel * 2.0f).coerceAtMost(0.95f)),
+                        )
+                    }
+                } else if (activeInZenMode && breatheEnabled) {
                     Spacer(Modifier.height(18.dp))
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -471,13 +598,13 @@ fun NightstandClockScreen(
                             modifier = Modifier
                                 .size(6.dp)
                                 .clip(CircleShape)
-                                .background(ClickColors.accent.copy(alpha = breathAlpha * 2.5f)),
+                                .background(synestheticHaloColor.copy(alpha = breathAlpha * 2.5f)),
                         )
                         Spacer(Modifier.width(8.dp))
                         ClickText(
                             text = breatheText,
                             type = Click.Typography.captionUpper.copy(size = 11.sp),
-                            color = ClickColors.accent.copy(alpha = (brightnessLevel * 2.0f).coerceAtMost(0.95f)),
+                            color = synestheticHaloColor.copy(alpha = (brightnessLevel * 2.0f).coerceAtMost(0.95f)),
                         )
                     }
                 }
@@ -485,7 +612,7 @@ fun NightstandClockScreen(
                 Spacer(Modifier.height(24.dp))
 
                 // Bottom Status Pill: Nightstand Alarm or Zen Session Status
-                if (isZenMode) {
+                if (activeInZenMode) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
@@ -518,19 +645,19 @@ fun NightstandClockScreen(
                             ClickIcon(
                                 imageVector = SolarIcons.Shield,
                                 contentDescription = null,
-                                tint = ClickColors.accent.copy(alpha = brightnessLevel * 0.80f),
+                                tint = synestheticHaloColor.copy(alpha = brightnessLevel * 0.80f),
                                 size = 12.dp,
                             )
                             Spacer(Modifier.width(6.dp))
                             ClickText(
                                 text = "SCHELLING COMMITMENT LOCK",
                                 type = Click.Typography.captionUpper.copy(size = 10.sp),
-                                color = ClickColors.accent.copy(alpha = brightnessLevel * 0.80f),
+                                color = synestheticHaloColor.copy(alpha = brightnessLevel * 0.80f),
                             )
                         }
                     }
                 } else {
-                    // Standard Nightstand: Upcoming Wake-Up Alarm Pill
+                    // Standard Bedside Nightstand: Upcoming Wake-Up Alarm Pill
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
@@ -591,7 +718,7 @@ fun NightstandClockScreen(
                         .clip(CircleShape)
                         .background(Color(0xFF1E242E))
                         .clickable {
-                            if (isZenMode && strictLock) {
+                            if (activeInZenMode && strictLock) {
                                 showAbortModal = true
                             } else {
                                 onExit()
@@ -614,9 +741,9 @@ fun NightstandClockScreen(
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
                     .padding(bottom = 24.dp)
-                .clip(CircleShape)
-                .background(Color(0xFF1E242E).copy(alpha = 0.90f))
-                .padding(horizontal = 12.dp, vertical = 6.dp),
+                    .clip(CircleShape)
+                    .background(Color(0xFF1E242E).copy(alpha = 0.90f))
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -775,13 +902,13 @@ private fun SchellingAbortOverlay(
                     modifier = Modifier
                         .size(60.dp)
                         .clip(CircleShape)
-                        .background(if (isHolding) ClickColors.accent else Color(0xFF1E242E)),
+                        .background(if (isHolding) accentColor else Color(0xFF1E242E)),
                     contentAlignment = Alignment.Center,
                 ) {
                     ClickIcon(
                         imageVector = SolarIcons.Close,
                         contentDescription = "Abort Focus",
-                        tint = if (isHolding) Color.Black else ClickColors.accent,
+                        tint = if (isHolding) Color.Black else accentColor,
                         size = 24.dp,
                     )
                 }
@@ -797,7 +924,7 @@ private fun SchellingAbortOverlay(
             ClickText(
                 text = holdLabel,
                 type = Click.Typography.captionUpper.copy(size = 11.sp),
-                color = if (isHolding) ClickColors.accent else Color.White.copy(alpha = 0.50f),
+                color = if (isHolding) accentColor else Color.White.copy(alpha = 0.50f),
             )
 
             Spacer(Modifier.height(4.dp))
