@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reviewed in Phase 9. Today: no secrets, tokens, or PII are stored, so the
+     default include-everything posture is safe. Revisit when Phase 5 adds the
+     alarm database (exclude nothing user-visible; exclude any future keys). -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <include domain="database" path="." />
+    <include domain="file" path="." />
+</full-backup-content>

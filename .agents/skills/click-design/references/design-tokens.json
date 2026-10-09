@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "ClickTactileDesignTokens",
+  "description": "Production design tokens for Click synthesized from curated Pinterest UI references",
+  "tokens": {
+    "color": {
+      "oled_dark": {
+        "canvas": "#000000",
+        "surface_sunken": "#060709",
+        "surface_card": "#0F1115",
+        "surface_elevated": "#171A20",
+        "glass_fill": "rgba(20, 24, 30, 0.68)",
+        "glass_border_top": "rgba(255, 255, 255, 0.18)",
+        "glass_border_side": "rgba(255, 255, 255, 0.06)",
+        "text_primary": "#FFFFFF",
+        "text_secondary": "#8E95A2",
+        "text_tertiary": "#4E5462"
+      },
+      "warm_minimal": {
+        "canvas": "#FAF6F2",
+        "canvas_secondary": "#F5ECE5",
+        "surface_card": "#FFFFFF",
+        "surface_recessed": "#F0E8DF",
+        "surface_elevated": "#FFFFFF",
+        "glass_fill": "rgba(255, 255, 255, 0.72)",
+        "glass_border_top": "rgba(255, 255, 255, 0.90)",
+        "glass_border_side": "rgba(0, 0, 0, 0.05)",
+        "text_primary": "#121212",
+        "text_secondary": "#7D756D",
+        "text_tertiary": "#ADA398"
+      },
+      "instrument_accents": {
+        "vermilion_needle": "#FF5500",
+        "vermilion_glow": "rgba(255, 85, 0, 0.35)",
+        "range_fill": "rgba(255, 85, 0, 0.18)",
+        "amber_instrument": "#FF9900",
+        "amber_surface": "#FF9900",
+        "neon_lime": "#CCFF00",
+        "electric_cyan": "#00E5FF",
+        "chromatic_purple": "#8A3FFC"
+      }
+    },
+    "radii": {
+      "squircle_hero": "40dp",
+      "squircle_card": "32dp",
+      "squircle_compact": "24dp",
+      "squircle_sub": "16dp",
+      "pill": "9999dp",
+      "disc": "100%"
+    },
+    "spacing": {
+      "screen_padding_h": "20dp",
+      "card_padding_inner": "24dp",
+      "element_gap_lg": "24dp",
+      "element_gap_md": "16dp",
+      "element_gap_sm": "10dp",
+      "element_gap_xs": "6dp"
+    },
+    "elevation_and_blur": {
+      "glass_blur_subtle": "16dp",
+      "glass_blur_standard": "32dp",
+      "glass_blur_deep": "48dp",
+      "shadow_ambient_card": "0 24px 48px rgba(0, 0, 0, 0.08)",
+      "shadow_floating_dock": "0 20px 40px rgba(0, 0, 0, 0.16)",
+      "shadow_pressed_inset": "inset 1px 2px 4px rgba(0, 0, 0, 0.10)"
+    },
+    "typography": {
+      "font_family_primary": "SF Pro Rounded, Switzer, Inter, sans-serif",
+      "font_family_instrument": "Geist Mono, JetBrains Mono, monospace",
+      "font_family_matrix": "LED Dot Matrix (Custom Canvas / Dot Glyph)",
+      "scales": {
+        "hero_clock": { "fontSize": "76sp", "letterSpacing": "-0.04em", "fontWeight": "700" },
+        "instrument_timer": { "fontSize": "60sp", "letterSpacing": "-0.03em", "fontWeight": "600" },
+        "section_title": { "fontSize": "22sp", "letterSpacing": "-0.02em", "fontWeight": "600" },
+        "card_header": { "fontSize": "17sp", "letterSpacing": "-0.01em", "fontWeight": "600" },
+        "body_regular": { "fontSize": "15sp", "letterSpacing": "0em", "fontWeight": "400" },
+        "caption_uppercase": { "fontSize": "11sp", "letterSpacing": "0.08em", "fontWeight": "600", "textTransform": "uppercase" },
+        "ruler_timestamp": { "fontSize": "11sp", "letterSpacing": "0.06em", "fontWeight": "700", "textTransform": "uppercase" }
+      }
+    },
+    "motion": {
+      "spring_bouncy": { "stiffness": 380, "dampingRatio": 0.70 },
+      "spring_crisp": { "stiffness": 450, "dampingRatio": 0.85 },
+      "press_scale": 0.96,
+      "haptic_tick_interval_ms": 16
+    }
+  }
+}

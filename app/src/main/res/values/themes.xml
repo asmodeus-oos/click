@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Platform theme only (no Material parent anywhere in this app).
+     Compose takes over drawing; this covers window background + splash. -->
+<resources>
+    <style name="Theme.Click" parent="android:Theme.NoTitleBar">
+        <item name="android:windowBackground">@color/click_window_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

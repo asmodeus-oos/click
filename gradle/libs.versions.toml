@@ -1,0 +1,54 @@
+[versions]
+# Verified 2026-10-06 (see README "Version provenance"). Anything marked
+# "unverified" below needs a check against official release notes on upgrade.
+agp = "9.4.1"                    # verified latest-stable via Google Maven metadata
+kotlin-embedded = "2.2.10"       # from AGP 9.4.1 POM; AGP embeds KGP, do NOT apply kotlin.android
+compose-compiler = "2.2.10"      # must match embedded Kotlin exactly
+ksp = "2.2.10-2.0.2"             # must match embedded Kotlin exactly (verified exists)
+hilt = "2.60.1"                  # verified release tag on Maven Central
+room = "2.8.5"                   # verified latest-stable on Google Maven
+datastore = "1.2.1"              # verified latest-stable on Google Maven
+coroutines = "1.11.0"            # verified release tag on Maven Central
+compose-bom = "2026.09.00"       # verified latest-stable; Kotlin-compat verified BY BUILD
+foojay = "1.0.0"                 # verified via Gradle Plugin Portal metadata
+kotlinx-serialization = "1.8.0"
+navigation = "2.9.0"
+junit4 = "4.13.2"
+androidx-test-ext = "1.3.0"
+espresso = "3.7.0"
+
+[libraries]
+androidx-core = { group = "androidx.core", name = "core-ktx", version = "1.19.1" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version = "1.13.0" }
+androidx-lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version = "2.11.0" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "compose-bom" }
+compose-ui = { group = "androidx.compose.ui", name = "ui" }
+compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+compose-animation = { group = "androidx.compose.animation", name = "animation" }
+compose-material-icons = { group = "androidx.compose.material", name = "material-icons-core" } # icons only, NO material components used
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
+hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version = "1.4.0" }
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+junit4 = { group = "junit", name = "junit", version.ref = "junit4" }
+test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext" }
+espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso" }
+compose-ui-test = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+compose-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-builtin-kotlin = { id = "com.android.built-in-kotlin", version.ref = "agp" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+foojay = { id = "org.gradle.toolchains.foojay-resolver-convention", version.ref = "foojay" }

@@ -1,0 +1,29 @@
+# local.properties (SDK path, machine-specific)
+local.properties
+
+# Keystore material (back up separately, never commit)
+*.jks
+*.keystore
+keystore.properties
+
+# Gradle / build outputs
+.gradle/
+build/
+app/build/
+**/build/
+
+# Android Studio
+.idea/
+*.iml
+.DS_Store
+
+# Node / JS
+node_modules/
+*.log
+
+# Scratch dumps & loose files
+click_dump.xml
+window_dump.xml
+/loud.mp3
+*.mp4
+graphify-out/cache/

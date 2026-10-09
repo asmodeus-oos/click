@@ -1,0 +1,1334 @@
+{
+  ".agents/skills/click-design/references/compose-primitives.kt": {
+    "mtime": 1791294499.5720165,
+    "seen": 1791542558.680277,
+    "ast_hash": "e118986f9ff8de9cd50f476bf69440ee",
+    "semantic_hash": "e118986f9ff8de9cd50f476bf69440ee"
+  },
+  "app/build.gradle.kts": {
+    "mtime": 1791312453.7665436,
+    "seen": 1791542558.6802907,
+    "ast_hash": "35e2b04d51db0bf60a111baaf01930d8",
+    "semantic_hash": "35e2b04d51db0bf60a111baaf01930d8"
+  },
+  "app/schemas/com.click.data.db.ClickDatabase/1.json": {
+    "mtime": 1791252849.8509064,
+    "seen": 1791542558.6802971,
+    "ast_hash": "b6c8a96b95cce49a66a4595294ddffdb",
+    "semantic_hash": "b6c8a96b95cce49a66a4595294ddffdb"
+  },
+  "app/schemas/com.click.data.db.ClickDatabase/2.json": {
+    "mtime": 1791280560.4313548,
+    "seen": 1791542558.6803005,
+    "ast_hash": "540d0617880eef0f0234474dc23bd70b",
+    "semantic_hash": "540d0617880eef0f0234474dc23bd70b"
+  },
+  "app/schemas/com.click.data.db.ClickDatabase/3.json": {
+    "mtime": 1791282062.9820733,
+    "seen": 1791542558.680304,
+    "ast_hash": "0910c8159ab431d727b523f97c1759e0",
+    "semantic_hash": "0910c8159ab431d727b523f97c1759e0"
+  },
+  "app/schemas/com.click.data.db.ClickDatabase/4.json": {
+    "mtime": 1791283025.180576,
+    "seen": 1791542558.6803071,
+    "ast_hash": "83dfbd111ccb8268d76d9bfc85295170",
+    "semantic_hash": "83dfbd111ccb8268d76d9bfc85295170"
+  },
+  "app/schemas/com.click.data.db.ClickDatabase/5.json": {
+    "mtime": 1791283504.6916604,
+    "seen": 1791542558.6803112,
+    "ast_hash": "777679e035262eaedc24bd4c7f04b00a",
+    "semantic_hash": "777679e035262eaedc24bd4c7f04b00a"
+  },
+  "app/src/androidTest/java/com/click/ClickTextTest.kt": {
+    "mtime": 1791252335.993959,
+    "seen": 1791542558.6803143,
+    "ast_hash": "60c658d5804a783832e1ecc2876ae0a9",
+    "semantic_hash": "60c658d5804a783832e1ecc2876ae0a9"
+  },
+  "app/src/debug/java/com/click/debug/GlassDemoActivity.kt": {
+    "mtime": 1791276539.5936763,
+    "seen": 1791542558.6803172,
+    "ast_hash": "56585b9cd370c5a12ce2623af6ffe637",
+    "semantic_hash": "56585b9cd370c5a12ce2623af6ffe637"
+  },
+  "app/src/main/java/com/click/ClickApp.kt": {
+    "mtime": 1791395281.86901,
+    "seen": 1791542558.68032,
+    "ast_hash": "a29a8e17b8229f6c6288259655e1417d",
+    "semantic_hash": "a29a8e17b8229f6c6288259655e1417d"
+  },
+  "app/src/main/java/com/click/MainActivity.kt": {
+    "mtime": 1791396746.0721629,
+    "seen": 1791542558.6803231,
+    "ast_hash": "890665c8f8f59fb2282fb9329dac2050",
+    "semantic_hash": "890665c8f8f59fb2282fb9329dac2050"
+  },
+  "app/src/main/java/com/click/alarm/AlarmCheckers.kt": {
+    "mtime": 1791314226.041435,
+    "seen": 1791542558.6803267,
+    "ast_hash": "6caf74b7772bed46b0f5e15f94cab86f",
+    "semantic_hash": "6caf74b7772bed46b0f5e15f94cab86f"
+  },
+  "app/src/main/java/com/click/alarm/AlarmReceiver.kt": {
+    "mtime": 1791281147.4838533,
+    "seen": 1791542558.6803298,
+    "ast_hash": "1ccf97dcaf10f0afd04118697dd7cef7",
+    "semantic_hash": "1ccf97dcaf10f0afd04118697dd7cef7"
+  },
+  "app/src/main/java/com/click/alarm/AlarmScheduler.kt": {
+    "mtime": 1791285460.3630688,
+    "seen": 1791542558.6803327,
+    "ast_hash": "ffc65765b1baea1763ca4d7acb4ee7d5",
+    "semantic_hash": "ffc65765b1baea1763ca4d7acb4ee7d5"
+  },
+  "app/src/main/java/com/click/alarm/AlarmService.kt": {
+    "mtime": 1791546447.128249,
+    "seen": 1791547258.4946353,
+    "ast_hash": "2eda431564d25198525f297474145094",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/alarm/ClickToneEngine.kt": {
+    "mtime": 1791546294.428726,
+    "seen": 1791547258.4946399,
+    "ast_hash": "c237d1b24665376315c224fb0deee9ca",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/alarm/FiringActivity.kt": {
+    "mtime": 1791402463.1632857,
+    "seen": 1791542558.6803412,
+    "ast_hash": "793ff07a61898288b06be585a6411894",
+    "semantic_hash": "793ff07a61898288b06be585a6411894"
+  },
+  "app/src/main/java/com/click/alarm/NextFire.kt": {
+    "mtime": 1791281070.2805877,
+    "seen": 1791542558.6803443,
+    "ast_hash": "54c6bf4ab22c63851183678837cc6db4",
+    "semantic_hash": "54c6bf4ab22c63851183678837cc6db4"
+  },
+  "app/src/main/java/com/click/alarm/RescheduleReceiver.kt": {
+    "mtime": 1791282923.1975276,
+    "seen": 1791542558.6803474,
+    "ast_hash": "67e0162dedadd5f7c9b8950ced33946d",
+    "semantic_hash": "67e0162dedadd5f7c9b8950ced33946d"
+  },
+  "app/src/main/java/com/click/alarm/RingtoneHelper.kt": {
+    "mtime": 1791314267.4674182,
+    "seen": 1791542558.6803503,
+    "ast_hash": "b255cea1269ee658181e0f93eeda69db",
+    "semantic_hash": "b255cea1269ee658181e0f93eeda69db"
+  },
+  "app/src/main/java/com/click/data/alarm/AlarmRepository.kt": {
+    "mtime": 1791281098.1126978,
+    "seen": 1791542558.6803532,
+    "ast_hash": "62f8d249fe91107a72da54e0f532562c",
+    "semantic_hash": "62f8d249fe91107a72da54e0f532562c"
+  },
+  "app/src/main/java/com/click/data/backup/DataBackupManager.kt": {
+    "mtime": 1791328762.0101674,
+    "seen": 1791542558.680356,
+    "ast_hash": "71e388b55ac3900754308061f06f6ffa",
+    "semantic_hash": "71e388b55ac3900754308061f06f6ffa"
+  },
+  "app/src/main/java/com/click/data/clock/ClockRepository.kt": {
+    "mtime": 1791363187.8202956,
+    "seen": 1791542558.68036,
+    "ast_hash": "15a43de8e78bd25716147ab982e5e5e3",
+    "semantic_hash": "15a43de8e78bd25716147ab982e5e5e3"
+  },
+  "app/src/main/java/com/click/data/db/AlarmEntity.kt": {
+    "mtime": 1791281027.0402265,
+    "seen": 1791542558.680363,
+    "ast_hash": "22dec98a5810af91ecf203e9890dc6e8",
+    "semantic_hash": "22dec98a5810af91ecf203e9890dc6e8"
+  },
+  "app/src/main/java/com/click/data/db/ClickDatabase.kt": {
+    "mtime": 1791283406.3971364,
+    "seen": 1791542558.6803658,
+    "ast_hash": "f6fef7f96f79fe9c9d402d50ee42db4c",
+    "semantic_hash": "f6fef7f96f79fe9c9d402d50ee42db4c"
+  },
+  "app/src/main/java/com/click/data/db/StopwatchDb.kt": {
+    "mtime": 1791315761.9429252,
+    "seen": 1791542558.680369,
+    "ast_hash": "76de7d699ebff3460abb99456b743c34",
+    "semantic_hash": "76de7d699ebff3460abb99456b743c34"
+  },
+  "app/src/main/java/com/click/data/db/TimerEntity.kt": {
+    "mtime": 1791282507.2377331,
+    "seen": 1791542558.680372,
+    "ast_hash": "e43e750ec435628e3cb6421fe90c4009",
+    "semantic_hash": "e43e750ec435628e3cb6421fe90c4009"
+  },
+  "app/src/main/java/com/click/data/db/ZoneEntity.kt": {
+    "mtime": 1791363171.9479084,
+    "seen": 1791542558.6803749,
+    "ast_hash": "1e16725f25839ecf880bc821ae0d2d30",
+    "semantic_hash": "1e16725f25839ecf880bc821ae0d2d30"
+  },
+  "app/src/main/java/com/click/data/settings/SettingsRepository.kt": {
+    "mtime": 1791396734.1010692,
+    "seen": 1791542558.6803775,
+    "ast_hash": "592b7dd5034423007155389a4fbfd47a",
+    "semantic_hash": "592b7dd5034423007155389a4fbfd47a"
+  },
+  "app/src/main/java/com/click/data/stopwatch/StopwatchRepository.kt": {
+    "mtime": 1791315778.585564,
+    "seen": 1791542558.6803803,
+    "ast_hash": "de95dfed71b7301836042b0755ab4e2b",
+    "semantic_hash": "de95dfed71b7301836042b0755ab4e2b"
+  },
+  "app/src/main/java/com/click/data/timer/TimerRepository.kt": {
+    "mtime": 1791397696.5850074,
+    "seen": 1791542558.6803834,
+    "ast_hash": "e6037371947d690803a5430321fa64e6",
+    "semantic_hash": "e6037371947d690803a5430321fa64e6"
+  },
+  "app/src/main/java/com/click/di/DataModule.kt": {
+    "mtime": 1791283406.4171655,
+    "seen": 1791542558.6803865,
+    "ast_hash": "70d664ed0bd285445bb70b38cab04ec8",
+    "semantic_hash": "70d664ed0bd285445bb70b38cab04ec8"
+  },
+  "app/src/main/java/com/click/glass/GlassBackdrop.kt": {
+    "mtime": 1791276864.4434347,
+    "seen": 1791542558.6803892,
+    "ast_hash": "511552b164caf412c48616b3e7406d78",
+    "semantic_hash": "511552b164caf412c48616b3e7406d78"
+  },
+  "app/src/main/java/com/click/glass/GlassDemo.kt": {
+    "mtime": 1791300021.935165,
+    "seen": 1791542558.6803923,
+    "ast_hash": "ea5761a2ef265f61357e695fbcd059b3",
+    "semantic_hash": "ea5761a2ef265f61357e695fbcd059b3"
+  },
+  "app/src/main/java/com/click/glass/GlassShader.kt": {
+    "mtime": 1791276413.1413012,
+    "seen": 1791542558.6803946,
+    "ast_hash": "d8eb864b045cb49d5817c91085560327",
+    "semantic_hash": "d8eb864b045cb49d5817c91085560327"
+  },
+  "app/src/main/java/com/click/glass/GlassStyle.kt": {
+    "mtime": 1791276413.1307445,
+    "seen": 1791542558.6803977,
+    "ast_hash": "e447f5004f9414f819c12c65d6291497",
+    "semantic_hash": "e447f5004f9414f819c12c65d6291497"
+  },
+  "app/src/main/java/com/click/glass/LiquidGlass.kt": {
+    "mtime": 1791276895.5459278,
+    "seen": 1791542558.6804006,
+    "ast_hash": "d156dc2727b1a9690262b8a318423e0c",
+    "semantic_hash": "d156dc2727b1a9690262b8a318423e0c"
+  },
+  "app/src/main/java/com/click/icon/ClickIcon.kt": {
+    "mtime": 1791310740.384564,
+    "seen": 1791542558.6804035,
+    "ast_hash": "626e0aa068346316270a62ab887e11ef",
+    "semantic_hash": "626e0aa068346316270a62ab887e11ef"
+  },
+  "app/src/main/java/com/click/icon/SolarIcons.kt": {
+    "mtime": 1791320043.3809745,
+    "seen": 1791542558.6804066,
+    "ast_hash": "10925b26e1a58896423689fb6c2ff138",
+    "semantic_hash": "10925b26e1a58896423689fb6c2ff138"
+  },
+  "app/src/main/java/com/click/nav/ClickDestinations.kt": {
+    "mtime": 1791543465.9648857,
+    "seen": 1791544468.4624763,
+    "ast_hash": "abc70f26cdebc619d8c28c41d9afee43",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/nav/ClickHeader.kt": {
+    "mtime": 1791406105.6687877,
+    "seen": 1791542558.6804125,
+    "ast_hash": "7cced1aabd361b6012c5c31eddd62cc9",
+    "semantic_hash": "7cced1aabd361b6012c5c31eddd62cc9"
+  },
+  "app/src/main/java/com/click/nav/ClickNavHost.kt": {
+    "mtime": 1791550371.991419,
+    "seen": 1791550821.8888826,
+    "ast_hash": "4836943bb5445867c9dbfff36c5563fc",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/nav/ClickPress.kt": {
+    "mtime": 1791312934.1251194,
+    "seen": 1791542558.6804183,
+    "ast_hash": "20c9b00e5cb679c491970062abfa6b21",
+    "semantic_hash": "20c9b00e5cb679c491970062abfa6b21"
+  },
+  "app/src/main/java/com/click/nav/ClickTabs.kt": {
+    "mtime": 1791312639.8778718,
+    "seen": 1791542558.6804223,
+    "ast_hash": "9997a38d9b2897b60dc25a5be63302dd",
+    "semantic_hash": "9997a38d9b2897b60dc25a5be63302dd"
+  },
+  "app/src/main/java/com/click/nav/ContextFab.kt": {
+    "mtime": 1791396828.7587624,
+    "seen": 1791542558.6804254,
+    "ast_hash": "6c7ae8f96a71d39a1440a40c1ff30491",
+    "semantic_hash": "6c7ae8f96a71d39a1440a40c1ff30491"
+  },
+  "app/src/main/java/com/click/nav/LiquidIndicator.kt": {
+    "mtime": 1791550156.8018177,
+    "seen": 1791550821.8888948,
+    "ast_hash": "e7e0483f44af3ed9a90e9ec2c6cab57d",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/nav/NavBar.kt": {
+    "mtime": 1791400856.0834887,
+    "seen": 1791542558.6804314,
+    "ast_hash": "558a73895ed86ae88d3fdd4800d29580",
+    "semantic_hash": "558a73895ed86ae88d3fdd4800d29580"
+  },
+  "app/src/main/java/com/click/nav/NavHeadlinePage.kt": {
+    "mtime": 1791312917.9355006,
+    "seen": 1791542558.6804342,
+    "ast_hash": "4ce7204b080546c9714fd638d06b0ce0",
+    "semantic_hash": "4ce7204b080546c9714fd638d06b0ce0"
+  },
+  "app/src/main/java/com/click/nav/NavPager.kt": {
+    "mtime": 1791318389.217167,
+    "seen": 1791542558.680437,
+    "ast_hash": "910061310bd2bd65883412e22cbae30f",
+    "semantic_hash": "910061310bd2bd65883412e22cbae30f"
+  },
+  "app/src/main/java/com/click/nav/TabGlyphs.kt": {
+    "mtime": 1791312651.2164514,
+    "seen": 1791542558.68044,
+    "ast_hash": "eebab0ace6c1e2db4bdddcd17bc9348a",
+    "semantic_hash": "eebab0ace6c1e2db4bdddcd17bc9348a"
+  },
+  "app/src/main/java/com/click/stopwatch/StopwatchMath.kt": {
+    "mtime": 1791315753.643609,
+    "seen": 1791542558.6804428,
+    "ast_hash": "879f4a16372eaf3865d4456a9271e7e9",
+    "semantic_hash": "879f4a16372eaf3865d4456a9271e7e9"
+  },
+  "app/src/main/java/com/click/timer/TimerActionReceiver.kt": {
+    "mtime": 1791282626.0512302,
+    "seen": 1791542558.6804457,
+    "ast_hash": "9137467f564a9285db250b852b16bf98",
+    "semantic_hash": "9137467f564a9285db250b852b16bf98"
+  },
+  "app/src/main/java/com/click/timer/TimerMath.kt": {
+    "mtime": 1791282531.4996805,
+    "seen": 1791542558.6804485,
+    "ast_hash": "197d096662691d6857db449ad0e049c0",
+    "semantic_hash": "197d096662691d6857db449ad0e049c0"
+  },
+  "app/src/main/java/com/click/timer/TimerNotifier.kt": {
+    "mtime": 1791282751.6995509,
+    "seen": 1791542558.6804519,
+    "ast_hash": "4e6a9f01ad697a91501df1371889dcea",
+    "semantic_hash": "4e6a9f01ad697a91501df1371889dcea"
+  },
+  "app/src/main/java/com/click/timer/TimerReceiver.kt": {
+    "mtime": 1791282626.0512302,
+    "seen": 1791542558.680455,
+    "ast_hash": "8c6af53ae608b7eddd0ab6194b61b6d9",
+    "semantic_hash": "8c6af53ae608b7eddd0ab6194b61b6d9"
+  },
+  "app/src/main/java/com/click/timer/TimerScheduler.kt": {
+    "mtime": 1791285249.106902,
+    "seen": 1791542558.6804578,
+    "ast_hash": "1ff9ea01be2930793722fce5763cd848",
+    "semantic_hash": "1ff9ea01be2930793722fce5763cd848"
+  },
+  "app/src/main/java/com/click/ui/Format.kt": {
+    "mtime": 1791550227.4875464,
+    "seen": 1791550821.8889248,
+    "ast_hash": "e40c54131d7b16718aa263ed9ec8f50f",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/alarm/AlarmDetailScreen.kt": {
+    "mtime": 1791550376.5309012,
+    "seen": 1791550821.8889275,
+    "ast_hash": "a64e9616b943132aa22c965a13d2ba94",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/alarm/AlarmEditPage.kt": {
+    "mtime": 1791402614.3758264,
+    "seen": 1791542558.6804662,
+    "ast_hash": "910c1fbb17ef2deb92413fe43f94e2c7",
+    "semantic_hash": "910c1fbb17ef2deb92413fe43f94e2c7"
+  },
+  "app/src/main/java/com/click/ui/alarm/AlarmScreen.kt": {
+    "mtime": 1791556092.3572102,
+    "seen": 1791556952.7193508,
+    "ast_hash": "4dd6f10cbaba571eb55f3e1588d1ecff",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/alarm/AlarmViewModel.kt": {
+    "mtime": 1791363232.059918,
+    "seen": 1791542558.6804717,
+    "ast_hash": "cb16ac97f73965b3a46a0796a10d2ba3",
+    "semantic_hash": "cb16ac97f73965b3a46a0796a10d2ba3"
+  },
+  "app/src/main/java/com/click/ui/clock/AnalogFace.kt": {
+    "mtime": 1791550094.5140743,
+    "seen": 1791550821.8889477,
+    "ast_hash": "15de2e076a09e89c5a0c536444af6579",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/clock/CityPicker.kt": {
+    "mtime": 1791397774.7961948,
+    "seen": 1791542558.6804771,
+    "ast_hash": "78a42127aa8b172cc58c0a73a406b7c0",
+    "semantic_hash": "78a42127aa8b172cc58c0a73a406b7c0"
+  },
+  "app/src/main/java/com/click/ui/clock/ClockScreen.kt": {
+    "mtime": 1791550391.2023883,
+    "seen": 1791550821.8889525,
+    "ast_hash": "db8015a191adb306b9fa708d4759920c",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/clock/ClockViewModel.kt": {
+    "mtime": 1791363206.7160683,
+    "seen": 1791542558.6804829,
+    "ast_hash": "e63af9c98139dae0977c59580521fb97",
+    "semantic_hash": "e63af9c98139dae0977c59580521fb97"
+  },
+  "app/src/main/java/com/click/ui/clock/ZoneFormat.kt": {
+    "mtime": 1791280103.9684565,
+    "seen": 1791542558.6804855,
+    "ast_hash": "fa0dce12d7cce0afe533a203be29e6e4",
+    "semantic_hash": "fa0dce12d7cce0afe533a203be29e6e4"
+  },
+  "app/src/main/java/com/click/ui/components/ButtonInButton.kt": {
+    "mtime": 1791312011.1416297,
+    "seen": 1791542558.680488,
+    "ast_hash": "2c582929c8b7d1a461b0bd41ef1e0ac7",
+    "semantic_hash": "2c582929c8b7d1a461b0bd41ef1e0ac7"
+  },
+  "app/src/main/java/com/click/ui/components/ClickButton.kt": {
+    "mtime": 1791318382.865711,
+    "seen": 1791542558.6804912,
+    "ast_hash": "2e53a8d897a9be3d2e4e1386d97d3016",
+    "semantic_hash": "2e53a8d897a9be3d2e4e1386d97d3016"
+  },
+  "app/src/main/java/com/click/ui/components/ClickDialog.kt": {
+    "mtime": 1791327037.811715,
+    "seen": 1791542558.680494,
+    "ast_hash": "7aa43319012ef679efc34253f55d2142",
+    "semantic_hash": "7aa43319012ef679efc34253f55d2142"
+  },
+  "app/src/main/java/com/click/ui/components/ClickField.kt": {
+    "mtime": 1791320679.552299,
+    "seen": 1791542558.6804972,
+    "ast_hash": "ccf6eb93b76ebd276da8811acc596038",
+    "semantic_hash": "ccf6eb93b76ebd276da8811acc596038"
+  },
+  "app/src/main/java/com/click/ui/components/ClickSegmented.kt": {
+    "mtime": 1791393044.876366,
+    "seen": 1791542558.6805,
+    "ast_hash": "19717e80f7aafb20c1f717fa904cc992",
+    "semantic_hash": "19717e80f7aafb20c1f717fa904cc992"
+  },
+  "app/src/main/java/com/click/ui/components/ClickSlider.kt": {
+    "mtime": 1791326219.377877,
+    "seen": 1791542558.680503,
+    "ast_hash": "420abfb7225c082babd21da031b6f9b7",
+    "semantic_hash": "420abfb7225c082babd21da031b6f9b7"
+  },
+  "app/src/main/java/com/click/ui/components/ClickToggle.kt": {
+    "mtime": 1791287588.4013352,
+    "seen": 1791542558.6805062,
+    "ast_hash": "99f088d5fd6d00e635dd390a3e235454",
+    "semantic_hash": "99f088d5fd6d00e635dd390a3e235454"
+  },
+  "app/src/main/java/com/click/ui/components/DayCircles.kt": {
+    "mtime": 1791550167.366542,
+    "seen": 1791550821.888981,
+    "ast_hash": "4f770b41de00d4f4b0de6c4a66d8f3b6",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/components/DotMatrix.kt": {
+    "mtime": 1791549989.0416281,
+    "seen": 1791550821.8889835,
+    "ast_hash": "40158bad277496ca61ec109e358f3c8e",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/components/ReorderableColumn.kt": {
+    "mtime": 1791280352.1246393,
+    "seen": 1791542558.6805143,
+    "ast_hash": "18cc1b6d0c16fa42f5fd63ecc4f66975",
+    "semantic_hash": "18cc1b6d0c16fa42f5fd63ecc4f66975"
+  },
+  "app/src/main/java/com/click/ui/components/SwipeDismissRow.kt": {
+    "mtime": 1791280594.231467,
+    "seen": 1791542558.6805172,
+    "ast_hash": "b8aa7eef790b7d4437e200e182eee7a8",
+    "semantic_hash": "b8aa7eef790b7d4437e200e182eee7a8"
+  },
+  "app/src/main/java/com/click/ui/components/TactileCard.kt": {
+    "mtime": 1791311997.4719687,
+    "seen": 1791542558.6805203,
+    "ast_hash": "be1acfc72eb7f12d5becf28ff76df8ca",
+    "semantic_hash": "be1acfc72eb7f12d5becf28ff76df8ca"
+  },
+  "app/src/main/java/com/click/ui/components/TactileChronoScrubber.kt": {
+    "mtime": 1791550060.6098614,
+    "seen": 1791550821.8889952,
+    "ast_hash": "ec590fedc160a8ebf8a3ecf63c24004e",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/components/TactileFab.kt": {
+    "mtime": 1791396773.2333987,
+    "seen": 1791542558.6805265,
+    "ast_hash": "994eddd5551e30c4b9ca10e246782216",
+    "semantic_hash": "994eddd5551e30c4b9ca10e246782216"
+  },
+  "app/src/main/java/com/click/ui/components/TactileGlassCard.kt": {
+    "mtime": 1791318365.7590039,
+    "seen": 1791542558.6805294,
+    "ast_hash": "68a26ac6fe6a905e7419c2888f479279",
+    "semantic_hash": "68a26ac6fe6a905e7419c2888f479279"
+  },
+  "app/src/main/java/com/click/ui/components/TactileSwitch.kt": {
+    "mtime": 1791311855.763759,
+    "seen": 1791542558.6805325,
+    "ast_hash": "db8ff601f63f4dcb349e6ce1c62dac20",
+    "semantic_hash": "db8ff601f63f4dcb349e6ce1c62dac20"
+  },
+  "app/src/main/java/com/click/ui/components/TactileUndoBanner.kt": {
+    "mtime": 1791396816.8538258,
+    "seen": 1791542558.6805353,
+    "ast_hash": "c0646a0680640eba9cb7aaf839e9baa4",
+    "semantic_hash": "c0646a0680640eba9cb7aaf839e9baa4"
+  },
+  "app/src/main/java/com/click/ui/components/WheelPicker.kt": {
+    "mtime": 1791391613.963667,
+    "seen": 1791542558.6805384,
+    "ast_hash": "c3d8f5baccecfc49b78a10240851c72d",
+    "semantic_hash": "c3d8f5baccecfc49b78a10240851c72d"
+  },
+  "app/src/main/java/com/click/ui/demo/PrimitivesDemoScreen.kt": {
+    "mtime": 1791312060.7496178,
+    "seen": 1791542558.6805413,
+    "ast_hash": "df58286ef2da160f416c6990b829ce0c",
+    "semantic_hash": "df58286ef2da160f416c6990b829ce0c"
+  },
+  "app/src/main/java/com/click/ui/permissions/PermissionsCenterScreen.kt": {
+    "mtime": 1791314495.3170547,
+    "seen": 1791542558.6805441,
+    "ast_hash": "270fbd891f2fe916e33c69b54df7ab8e",
+    "semantic_hash": "270fbd891f2fe916e33c69b54df7ab8e"
+  },
+  "app/src/main/java/com/click/ui/settings/SettingsComponents.kt": {
+    "mtime": 1791326939.7166128,
+    "seen": 1791542558.6805499,
+    "ast_hash": "32d264757007d55faa65f26c207843c6",
+    "semantic_hash": "32d264757007d55faa65f26c207843c6"
+  },
+  "app/src/main/java/com/click/ui/settings/SettingsScreen.kt": {
+    "mtime": 1791550352.7978957,
+    "seen": 1791550821.8890204,
+    "ast_hash": "b9a2088f43938a38ab701bc6f9a66f7a",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/settings/SettingsViewModel.kt": {
+    "mtime": 1791396897.4074244,
+    "seen": 1791542558.6805558,
+    "ast_hash": "e7847f86dccb0c83f04c9ed2a3127888",
+    "semantic_hash": "e7847f86dccb0c83f04c9ed2a3127888"
+  },
+  "app/src/main/java/com/click/ui/stopwatch/StopwatchScreen.kt": {
+    "mtime": 1791550400.7391458,
+    "seen": 1791550821.8890257,
+    "ast_hash": "3e6175f0c7780c7659f77bf33cf44b74",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/stopwatch/StopwatchViewModel.kt": {
+    "mtime": 1791390981.6587398,
+    "seen": 1791542558.6805623,
+    "ast_hash": "4b5bdbc82a3159d71871688aed9de513",
+    "semantic_hash": "4b5bdbc82a3159d71871688aed9de513"
+  },
+  "app/src/main/java/com/click/ui/theme/ClickFx.kt": {
+    "mtime": 1791283721.7002747,
+    "seen": 1791542558.6805654,
+    "ast_hash": "0c9f2e64a3b5b9371626da5b888fd060",
+    "semantic_hash": "0c9f2e64a3b5b9371626da5b888fd060"
+  },
+  "app/src/main/java/com/click/ui/theme/ClickText.kt": {
+    "mtime": 1791396692.4629128,
+    "seen": 1791542558.6805682,
+    "ast_hash": "8708b15148aed1e13283a540d6cababc",
+    "semantic_hash": "8708b15148aed1e13283a540d6cababc"
+  },
+  "app/src/main/java/com/click/ui/theme/ClickTheme.kt": {
+    "mtime": 1791396713.0875227,
+    "seen": 1791542558.680571,
+    "ast_hash": "a4812b64404fdcce960853120b043327",
+    "semantic_hash": "a4812b64404fdcce960853120b043327"
+  },
+  "app/src/main/java/com/click/ui/theme/ClickTokens.kt": {
+    "mtime": 1791318378.2436895,
+    "seen": 1791542558.6805742,
+    "ast_hash": "d0dfe2a4a732931da85a3ddf4f8a2074",
+    "semantic_hash": "d0dfe2a4a732931da85a3ddf4f8a2074"
+  },
+  "app/src/main/java/com/click/ui/theme/FxPrefs.kt": {
+    "mtime": 1791285249.1180375,
+    "seen": 1791542558.680577,
+    "ast_hash": "4fd84bc8cf25b5d257293a38e4be0cb4",
+    "semantic_hash": "4fd84bc8cf25b5d257293a38e4be0cb4"
+  },
+  "app/src/main/java/com/click/ui/theme/SunMoonToggle.kt": {
+    "mtime": 1791395316.1978807,
+    "seen": 1791542558.6805801,
+    "ast_hash": "22f41ea6d351e1b99c20c29689a9e7f3",
+    "semantic_hash": "22f41ea6d351e1b99c20c29689a9e7f3"
+  },
+  "app/src/main/java/com/click/ui/theme/ThemePrefs.kt": {
+    "mtime": 1791396666.7313168,
+    "seen": 1791542558.680583,
+    "ast_hash": "dbf7c26c93128a8ae8fdecc551cf55e1",
+    "semantic_hash": "dbf7c26c93128a8ae8fdecc551cf55e1"
+  },
+  "app/src/main/java/com/click/ui/timer/TimerLinearProgress.kt": {
+    "mtime": 1791315295.1941571,
+    "seen": 1791542558.6805856,
+    "ast_hash": "33cf7b9fb092ca49a8a44eb8e6627a60",
+    "semantic_hash": "33cf7b9fb092ca49a8a44eb8e6627a60"
+  },
+  "app/src/main/java/com/click/ui/timer/TimerRing.kt": {
+    "mtime": 1791550124.348295,
+    "seen": 1791550821.8890533,
+    "ast_hash": "8012986592e109e804c169b0ccdd9b72",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/timer/TimerScreen.kt": {
+    "mtime": 1791550424.9949467,
+    "seen": 1791550821.8890557,
+    "ast_hash": "613c0afefb9e6d4f3f0fb8ff3183295f",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/timer/TimerViewModel.kt": {
+    "mtime": 1791397724.510702,
+    "seen": 1791542558.680595,
+    "ast_hash": "3a7da009d12f240bfa7b2f3cc197437f",
+    "semantic_hash": "3a7da009d12f240bfa7b2f3cc197437f"
+  },
+  "app/src/test/java/com/click/AlarmEngineTest.kt": {
+    "mtime": 1791546611.5050395,
+    "seen": 1791547258.495023,
+    "ast_hash": "5af892c055c32e5af102818e6fbd6aae",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/click/ClockPageTest.kt": {
+    "mtime": 1791313879.1422367,
+    "seen": 1791542558.680601,
+    "ast_hash": "904d96bd55c8a29e4aec5cc77e732771",
+    "semantic_hash": "904d96bd55c8a29e4aec5cc77e732771"
+  },
+  "app/src/test/java/com/click/GlassStyleTest.kt": {
+    "mtime": 1791276539.5966115,
+    "seen": 1791542558.6806037,
+    "ast_hash": "d3c108178fd6e7594d186867662a6a04",
+    "semantic_hash": "d3c108178fd6e7594d186867662a6a04"
+  },
+  "app/src/test/java/com/click/NavBarTest.kt": {
+    "mtime": 1791320085.685727,
+    "seen": 1791542558.6806064,
+    "ast_hash": "9a24ea38d70f343450b0e628a4b922f6",
+    "semantic_hash": "9a24ea38d70f343450b0e628a4b922f6"
+  },
+  "app/src/test/java/com/click/NavMathTest.kt": {
+    "mtime": 1791312946.2371852,
+    "seen": 1791542558.6806092,
+    "ast_hash": "54fdb31d2727863ff3f02f4eb7afc808",
+    "semantic_hash": "54fdb31d2727863ff3f02f4eb7afc808"
+  },
+  "app/src/test/java/com/click/NextFireTest.kt": {
+    "mtime": 1791281070.2805877,
+    "seen": 1791542558.680612,
+    "ast_hash": "76b1a82ccd8b4a08b9744d386794b809",
+    "semantic_hash": "76b1a82ccd8b4a08b9744d386794b809"
+  },
+  "app/src/test/java/com/click/PrimitivesTest.kt": {
+    "mtime": 1791319521.5986743,
+    "seen": 1791542558.6806152,
+    "ast_hash": "1f0585cb65f72c0d2fbeb39418084b6f",
+    "semantic_hash": "1f0585cb65f72c0d2fbeb39418084b6f"
+  },
+  "app/src/test/java/com/click/SecurityAndAuditTest.kt": {
+    "mtime": 1791546621.2854328,
+    "seen": 1791547258.4950798,
+    "ast_hash": "fe356408f1ab8ed631b5e2ad20d84cb9",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/click/SettingsPageTest.kt": {
+    "mtime": 1791316371.3347096,
+    "seen": 1791542558.6806214,
+    "ast_hash": "a76eb87b8d1cbb1c8b985524e736a447",
+    "semantic_hash": "a76eb87b8d1cbb1c8b985524e736a447"
+  },
+  "app/src/test/java/com/click/SettingsRepositoryTest.kt": {
+    "mtime": 1791284748.3879302,
+    "seen": 1791542558.6806245,
+    "ast_hash": "a614ddb810263618c68066042d006aeb",
+    "semantic_hash": "a614ddb810263618c68066042d006aeb"
+  },
+  "app/src/test/java/com/click/StopwatchMathTest.kt": {
+    "mtime": 1791315857.5296218,
+    "seen": 1791542558.680627,
+    "ast_hash": "c4dd5168daea8c61310d2efc7c2f7acc",
+    "semantic_hash": "c4dd5168daea8c61310d2efc7c2f7acc"
+  },
+  "app/src/test/java/com/click/StopwatchPageTest.kt": {
+    "mtime": 1791315883.8508248,
+    "seen": 1791542558.6806302,
+    "ast_hash": "fa0e132778245f61015e209b94c7d633",
+    "semantic_hash": "fa0e132778245f61015e209b94c7d633"
+  },
+  "app/src/test/java/com/click/TimerMathTest.kt": {
+    "mtime": 1791282923.196517,
+    "seen": 1791542558.680633,
+    "ast_hash": "207584b4be6515a312169f48df377d9f",
+    "semantic_hash": "207584b4be6515a312169f48df377d9f"
+  },
+  "app/src/test/java/com/click/TimerPageTest.kt": {
+    "mtime": 1791315195.0185778,
+    "seen": 1791542558.680636,
+    "ast_hash": "0c08c7e653d1f89229460cd6cbd04f8d",
+    "semantic_hash": "0c08c7e653d1f89229460cd6cbd04f8d"
+  },
+  "app/src/test/java/com/click/TokensTest.kt": {
+    "mtime": 1791301629.8334446,
+    "seen": 1791542558.6806388,
+    "ast_hash": "6826b0bb2a86ccf25d79fd3b0a7fc216",
+    "semantic_hash": "6826b0bb2a86ccf25d79fd3b0a7fc216"
+  },
+  "app/src/test/java/com/click/ZoneFormatTest.kt": {
+    "mtime": 1791280498.788174,
+    "seen": 1791542558.680642,
+    "ast_hash": "9749bc4b89f5968514112e7f2cb7710e",
+    "semantic_hash": "9749bc4b89f5968514112e7f2cb7710e"
+  },
+  "app/src/test/java/com/click/ZoneMathTest.kt": {
+    "mtime": 1791252335.993959,
+    "seen": 1791542558.6806445,
+    "ast_hash": "e4c5e63f91a8b430bdd40dad0db0defd",
+    "semantic_hash": "e4c5e63f91a8b430bdd40dad0db0defd"
+  },
+  "app/src/test/java/com/click/data/backup/BackupAndRestoreTest.kt": {
+    "mtime": 1791328785.5689447,
+    "seen": 1791542558.6806474,
+    "ast_hash": "62bdada04d915d6fed5c37575cc8c8b8",
+    "semantic_hash": "62bdada04d915d6fed5c37575cc8c8b8"
+  },
+  "build.gradle.kts": {
+    "mtime": 1791252144.279709,
+    "seen": 1791542558.6806505,
+    "ast_hash": "934d4a58473c56de673b6fd54409f5f6",
+    "semantic_hash": "934d4a58473c56de673b6fd54409f5f6"
+  },
+  "gradlew": {
+    "mtime": 1791252578.4127395,
+    "seen": 1791542558.6806533,
+    "ast_hash": "a43be8432bac3ffd05b3769aa42fe996",
+    "semantic_hash": "a43be8432bac3ffd05b3769aa42fe996"
+  },
+  "package.json": {
+    "mtime": 1791319255.985245,
+    "seen": 1791542558.6806562,
+    "ast_hash": "8282e88d0cc177ae8bbc8f6b18f141f8",
+    "semantic_hash": "8282e88d0cc177ae8bbc8f6b18f141f8"
+  },
+  "scripts/convert-solar-icons.main.kts": {
+    "mtime": 1791310740.3931482,
+    "seen": 1791542558.6806586,
+    "ast_hash": "349071715b825a33c69a510338944cd4",
+    "semantic_hash": "349071715b825a33c69a510338944cd4"
+  },
+  "scripts/generate_solar_icons.js": {
+    "mtime": 1791320028.6202834,
+    "seen": 1791542558.6806617,
+    "ast_hash": "088a2104bcc10eb66518af24643a0f0e",
+    "semantic_hash": "088a2104bcc10eb66518af24643a0f0e"
+  },
+  "settings.gradle.kts": {
+    "mtime": 1791252390.503903,
+    "seen": 1791542558.6806645,
+    "ast_hash": "e04c005e5f635f715bbdf7f37be462fe",
+    "semantic_hash": "e04c005e5f635f715bbdf7f37be462fe"
+  },
+  "app/src/main/res/raw/loud.mp3": {
+    "mtime": 1791324845.167131,
+    "seen": 1791542558.6806674,
+    "ast_hash": "7170194044b4abf9373ec1708a01ab45",
+    "semantic_hash": "7170194044b4abf9373ec1708a01ab45"
+  },
+  "loud.mp3": {
+    "mtime": 1791324845.167131,
+    "seen": 1791542558.6806705,
+    "ast_hash": "7170194044b4abf9373ec1708a01ab45",
+    "semantic_hash": "7170194044b4abf9373ec1708a01ab45"
+  },
+  "ui-design/pinterest_798263102752314787.mp4": {
+    "mtime": 1791292231.3839698,
+    "seen": 1791542558.6806734,
+    "ast_hash": "191205d9c4bccd389778f92ebc6db33a",
+    "semantic_hash": "191205d9c4bccd389778f92ebc6db33a"
+  },
+  "ui-design/pinterest_798263102753152070_5484033828051812147.f267.mp4": {
+    "mtime": 1791292261.2898524,
+    "seen": 1791542558.680676,
+    "ast_hash": "15339607d26c95ad821f2299c49555e1",
+    "semantic_hash": "15339607d26c95ad821f2299c49555e1"
+  },
+  "ui-design/pinterest_798263102753152070_5484033828051812147.faudio1-1.mp4": {
+    "mtime": 1791292261.9690895,
+    "seen": 1791542558.6806788,
+    "ast_hash": "ebf93c336f81ad5385167844a5da4a63",
+    "semantic_hash": "ebf93c336f81ad5385167844a5da4a63"
+  },
+  "ui-design/pinterest_798263102753244157_5512455728035603963.f692.mp4": {
+    "mtime": 1791292274.8655236,
+    "seen": 1791542558.6806817,
+    "ast_hash": "6568f72fe7217430e93a38bf6c008c38",
+    "semantic_hash": "6568f72fe7217430e93a38bf6c008c38"
+  },
+  "ui-design/pinterest_798263102753244157_5512455728035603963.faudio-1.mp4": {
+    "mtime": 1791292275.394689,
+    "seen": 1791542558.680685,
+    "ast_hash": "1a9f0a4d76ce111ff6c014ff6e1a4572",
+    "semantic_hash": "1a9f0a4d76ce111ff6c014ff6e1a4572"
+  },
+  "app/src/main/java/com/click/bedtime/BedtimeMath.kt": {
+    "mtime": 1791543253.7870727,
+    "seen": 1791544468.462401,
+    "ast_hash": "466ed801186a1f86c45dc465e80cca14",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/data/bedtime/BedtimeRepository.kt": {
+    "mtime": 1791546086.4816465,
+    "seen": 1791547258.4946759,
+    "ast_hash": "b0eefc23dbeb9e6afbaa22f17f03a127",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/bedtime/BedtimeScreen.kt": {
+    "mtime": 1791556184.5009499,
+    "seen": 1791556952.7193594,
+    "ast_hash": "8875ac16c1f5c6fc8d8744db1fa30c85",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/bedtime/BedtimeViewModel.kt": {
+    "mtime": 1791549937.2806194,
+    "seen": 1791550821.8889403,
+    "ast_hash": "cdfcb45e4cba6b26cdf531d513d1947b",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/bedtime/NightstandClockScreen.kt": {
+    "mtime": 1791556494.734688,
+    "seen": 1791556952.719367,
+    "ast_hash": "367c8631ee305747159e8a283c2af971",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/ui/bedtime/TactileSleepChronoDial.kt": {
+    "mtime": 1791556109.821314,
+    "seen": 1791556952.71937,
+    "ast_hash": "7c5a465f088479cf4425a9fcd3400f1c",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/click/BedtimeMathTest.kt": {
+    "mtime": 1791543737.0821056,
+    "seen": 1791544468.4626586,
+    "ast_hash": "2a554a5eaf84f8feffb99e13f66b49e7",
+    "semantic_hash": ""
+  },
+  ".agents/skills/click-design/SKILL.md": {
+    "mtime": 1791294550.991443,
+    "seen": 1791544468.462723,
+    "ast_hash": "9c6e7d4d5ade980051851aea22135e97",
+    "semantic_hash": ""
+  },
+  ".agents/skills/click-design/references/pinterest-catalog.md": {
+    "mtime": 1791294402.560829,
+    "seen": 1791544468.4627254,
+    "ast_hash": "bb68a4ece75ad51ffac9a4efa8b02978",
+    "semantic_hash": ""
+  },
+  ".github/workflows/build.yml": {
+    "mtime": 1791252352.5352,
+    "seen": 1791544468.462728,
+    "ast_hash": "f093f578680eb5f8cf4c0469438fa618",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1791252936.931611,
+    "seen": 1791544468.46273,
+    "ast_hash": "ec6a4f52391d2eb8cc1c5c01fecb38c4",
+    "semantic_hash": ""
+  },
+  "app/src/main/baselineProfiles/baseline-prof.txt": {
+    "mtime": 1791317022.4213994,
+    "seen": 1791544468.462732,
+    "ast_hash": "51b3de44b4cfaa450190709d31d34c7a",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/glass/README.md": {
+    "mtime": 1791276925.6671815,
+    "seen": 1791544468.462734,
+    "ast_hash": "130deb28f86caa44f84bc309fa67732b",
+    "semantic_hash": ""
+  },
+  "ic_click_clock.png": {
+    "mtime": 1791394246.0,
+    "seen": 1791544468.4627361,
+    "ast_hash": "d6bb02f2598b8bdafa96573f2d230bf9",
+    "semantic_hash": ""
+  },
+  "screen_dark.png": {
+    "mtime": 1791318574.9468348,
+    "seen": 1791544468.4627383,
+    "ast_hash": "5ab3aa07f498553810898728cd42e9ba",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102752063628.jpg": {
+    "mtime": 1791292231.5756469,
+    "seen": 1791544468.4627402,
+    "ast_hash": "8292652859f2f0ff9284d542a821d5b8",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102752428526.jpg": {
+    "mtime": 1791292257.3113768,
+    "seen": 1791544468.4627423,
+    "ast_hash": "66f6ba8465c7fb7f1bb9f5113b96d922",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151635.jpg": {
+    "mtime": 1791292233.7957954,
+    "seen": 1791544468.4627442,
+    "ast_hash": "e146a0c15bc15e67131533b49dde8458",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151640.jpg": {
+    "mtime": 1791292272.9977176,
+    "seen": 1791544468.4627464,
+    "ast_hash": "aecf4d6198e6fd22bde45ddaa195b4c6",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151643.png": {
+    "mtime": 1791292272.5854585,
+    "seen": 1791544468.4627485,
+    "ast_hash": "24ac5a75cfdbfb3eeddfcd1692c438bb",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151771.jpg": {
+    "mtime": 1791292272.2316253,
+    "seen": 1791544468.4627504,
+    "ast_hash": "59486a4d3dbdf4264691a43ae5c04823",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151775.jpg": {
+    "mtime": 1791292272.7204206,
+    "seen": 1791544468.4627526,
+    "ast_hash": "11f9ddba037b2bc1c1802e9a50404059",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151787.jpg": {
+    "mtime": 1791292275.5380714,
+    "seen": 1791544468.4627542,
+    "ast_hash": "119bf3aa5237f574755254e943c7af1b",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151795.jpg": {
+    "mtime": 1791292269.8099647,
+    "seen": 1791544468.4627562,
+    "ast_hash": "05dc77a7056e4ea2af471e4c83506e9c",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151800.jpg": {
+    "mtime": 1791292270.1312566,
+    "seen": 1791544468.4627583,
+    "ast_hash": "e75ae1a9621da5fad48673c228ca0466",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151804.png": {
+    "mtime": 1791292228.7646165,
+    "seen": 1791544468.4627604,
+    "ast_hash": "1af5e55fcdadfd2413d93b5f1d5c0b73",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151805.jpg": {
+    "mtime": 1791292268.7001014,
+    "seen": 1791544468.4627626,
+    "ast_hash": "be688cb2318a2b4c0d710055b1d6a72f",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151808.png": {
+    "mtime": 1791292223.1071744,
+    "seen": 1791544468.4627645,
+    "ast_hash": "ea38fd00f2bce75de34bda44f61b51d0",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151812.png": {
+    "mtime": 1791292265.6325095,
+    "seen": 1791544468.4627666,
+    "ast_hash": "570afd33c976c3d459bc909eb49167d2",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151815.jpg": {
+    "mtime": 1791292222.7452002,
+    "seen": 1791544468.4627683,
+    "ast_hash": "1514021beba653f838d5ec3cbe602244",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151818.jpg": {
+    "mtime": 1791292227.716961,
+    "seen": 1791544468.4627705,
+    "ast_hash": "7f15aeb5b4caeb0290216f12c7861a75",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151825.jpg": {
+    "mtime": 1791292271.4005954,
+    "seen": 1791544468.4627724,
+    "ast_hash": "17310d03126ee2337ccb8875025996ba",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151826.png": {
+    "mtime": 1791292258.9177723,
+    "seen": 1791544468.4627748,
+    "ast_hash": "73b10486a4d1e0e8b22bd79f428b6705",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151829.jpg": {
+    "mtime": 1791292225.9140408,
+    "seen": 1791544468.4627774,
+    "ast_hash": "750723bdb35288bdda6abcbc69956ea4",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151833.jpg": {
+    "mtime": 1791292259.8448117,
+    "seen": 1791544468.4627793,
+    "ast_hash": "b21b6fcb8e1d2de6792f23cc99c966f4",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151837.jpg": {
+    "mtime": 1791292268.9250038,
+    "seen": 1791544468.4627817,
+    "ast_hash": "eb608cc259aba80c9eea851c51528d9f",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151848.jpg": {
+    "mtime": 1791292263.0943196,
+    "seen": 1791544468.4627838,
+    "ast_hash": "bf5cc0501a472bd19f0298d7b71caef9",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151856.png": {
+    "mtime": 1791292257.7363305,
+    "seen": 1791544468.4627857,
+    "ast_hash": "002829bad6604e8940dd51a3c370e654",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151862.jpg": {
+    "mtime": 1791292257.823955,
+    "seen": 1791544468.4627914,
+    "ast_hash": "0d8eae635577d8a7c6b2777ef71ddba8",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151870.jpg": {
+    "mtime": 1791292223.7447636,
+    "seen": 1791544468.4627936,
+    "ast_hash": "0103906a2673d465e7f5350c3addbc40",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151893.png": {
+    "mtime": 1791292271.050819,
+    "seen": 1791544468.4627955,
+    "ast_hash": "58bad198e894df44383393a86a200bb0",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151895.jpg": {
+    "mtime": 1791292257.9419563,
+    "seen": 1791544468.4627976,
+    "ast_hash": "6730bcbf1c5bb3807cbb561de741613c",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753151897.jpg": {
+    "mtime": 1791292269.1187754,
+    "seen": 1791544468.4627995,
+    "ast_hash": "92abef73d627fa41843c9cfb059f5d26",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152014.jpg": {
+    "mtime": 1791292271.8713338,
+    "seen": 1791544468.4628015,
+    "ast_hash": "5e3c266f700149a1e640920d070d1eb5",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152016.jpg": {
+    "mtime": 1791292265.831182,
+    "seen": 1791544468.4628034,
+    "ast_hash": "28a0342816f4ba8deae83e64ee8d9001",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152020.png": {
+    "mtime": 1791292262.9434803,
+    "seen": 1791544468.4628055,
+    "ast_hash": "b6171900aac0b7d5e5ac4f04862b011f",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152034.jpg": {
+    "mtime": 1791292267.5159924,
+    "seen": 1791544468.4628077,
+    "ast_hash": "5dcafb751485cd49c779ac06643a829c",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152038.jpg": {
+    "mtime": 1791292269.2670472,
+    "seen": 1791544468.4628096,
+    "ast_hash": "8b8c563a001e921e868faad9b183499d",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152040.jpg": {
+    "mtime": 1791292269.0133417,
+    "seen": 1791544468.462812,
+    "ast_hash": "f760c4832f83f7eb7ebcdffd3e136271",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152069.jpg": {
+    "mtime": 1791292259.7525034,
+    "seen": 1791544468.4628139,
+    "ast_hash": "541f68b873e02558255731a5c5934293",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753152072.png": {
+    "mtime": 1791292258.764134,
+    "seen": 1791544468.462816,
+    "ast_hash": "1fdfd1795c0acc5ab7644b4e5dee82fa",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753243962.jpg": {
+    "mtime": 1791292272.4650614,
+    "seen": 1791544468.4628181,
+    "ast_hash": "99cbcb1d1c9704e8a6fdbe49cae70da9",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753243965.png": {
+    "mtime": 1791292233.1650815,
+    "seen": 1791544468.46282,
+    "ast_hash": "8cfe5242208b06fa8c4ab2bebe7f72ff",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753243968.jpg": {
+    "mtime": 1791292228.0478103,
+    "seen": 1791544468.4628222,
+    "ast_hash": "76e65d69a4695602dbb8fc18cacadf6c",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244004.png": {
+    "mtime": 1791292267.41539,
+    "seen": 1791544468.462824,
+    "ast_hash": "a9e81f091e97fb6b8f0b6325a721b6f4",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244007.png": {
+    "mtime": 1791292262.1955583,
+    "seen": 1791544468.4628263,
+    "ast_hash": "3bee255d9a3e6f8738463907146c05e7",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244010.jpg": {
+    "mtime": 1791292263.2071993,
+    "seen": 1791544468.4628284,
+    "ast_hash": "920e8115ab28f2ef412b9f6e159717f5",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244060.jpg": {
+    "mtime": 1791292259.0338023,
+    "seen": 1791544468.4628305,
+    "ast_hash": "e708ade0b9462fe88731b4b211733d07",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244150.jpg": {
+    "mtime": 1791292224.9821568,
+    "seen": 1791544468.4628327,
+    "ast_hash": "13ec9f1ca0597ef4296e157c13bbe9e2",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244159.jpg": {
+    "mtime": 1791292228.3203456,
+    "seen": 1791544468.4628348,
+    "ast_hash": "ab212c9959608795b1f9a2e9698d631e",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244221.jpg": {
+    "mtime": 1791292265.9598594,
+    "seen": 1791544468.462837,
+    "ast_hash": "38bb05dbdad754788b7b4cd90021f734",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244225.jpg": {
+    "mtime": 1791292262.5183375,
+    "seen": 1791544468.4628391,
+    "ast_hash": "709951d0877ccc770d408c4fd450bdb6",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244361.jpg": {
+    "mtime": 1791292258.1538522,
+    "seen": 1791544468.462841,
+    "ast_hash": "b781b2c219e99056a425cad07a79a246",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753244362.jpg": {
+    "mtime": 1791292262.3265235,
+    "seen": 1791544468.4628432,
+    "ast_hash": "2ef3dfdbec2245a2cfcaef54cd570a66",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753291630.jpg": {
+    "mtime": 1791292224.5017474,
+    "seen": 1791544468.462845,
+    "ast_hash": "ef57f6cfcd2ac2024c27b9b8542142f3",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753292198.jpg": {
+    "mtime": 1791292234.8653617,
+    "seen": 1791544468.4628472,
+    "ast_hash": "3782c8cfc8b19c944d1e4f7d66ba999a",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753292199.jpg": {
+    "mtime": 1791292268.6054058,
+    "seen": 1791544468.4628496,
+    "ast_hash": "d0ed122ee0e8a4561a541aaf9fbd1c76",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753292200_5409949189900156840.jpg": {
+    "mtime": 1791292226.3568377,
+    "seen": 1791544468.4628515,
+    "ast_hash": "d3ea0e19d2974557705942fb9218d0dc",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753292200_5409949258619633576.jpg": {
+    "mtime": 1791292226.7155347,
+    "seen": 1791544468.4628534,
+    "ast_hash": "408dffcbde0202dd159823039bcb90ee",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753292200_5409949327339110312.jpg": {
+    "mtime": 1791292227.126206,
+    "seen": 1791544468.4628553,
+    "ast_hash": "ae16a4dc5d1498d1eef8ff5c4b9c27c5",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753292200_5409949396058587048.jpg": {
+    "mtime": 1791292227.4832654,
+    "seen": 1791544468.4628577,
+    "ast_hash": "d2828ffcda9b08829133daf97c3fca2b",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305545.jpg": {
+    "mtime": 1791292223.5356686,
+    "seen": 1791544468.4628599,
+    "ast_hash": "8b34331e12ad9c0a6da609c36afb8a13",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305550.png": {
+    "mtime": 1791292224.3063416,
+    "seen": 1791544468.4628618,
+    "ast_hash": "5d3e89b2924f7e481a5aba37c4b4fe97",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949189900170197.jpg": {
+    "mtime": 1791292217.303592,
+    "seen": 1791544468.462864,
+    "ast_hash": "df6c321d4a879571b2b3acb4eca0fce1",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949258619646933.jpg": {
+    "mtime": 1791292217.6477213,
+    "seen": 1791544468.462866,
+    "ast_hash": "56ea84e8a50b8d20f3329fa6e6dbc16e",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949327339123669.jpg": {
+    "mtime": 1791292217.9876885,
+    "seen": 1791544468.4628682,
+    "ast_hash": "bb7895cf2f3b1875f4108d6811f3820f",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949396058600405.jpg": {
+    "mtime": 1791292218.3963628,
+    "seen": 1791544468.4628704,
+    "ast_hash": "0a35de8f7f33c2d186859baa9c619286",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949464778077141.jpg": {
+    "mtime": 1791292218.7704666,
+    "seen": 1791544468.4628723,
+    "ast_hash": "bac94b6d637e35e5d7aa27735351b79d",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949533497553877.jpg": {
+    "mtime": 1791292219.2989354,
+    "seen": 1791544468.4628744,
+    "ast_hash": "d2159a920e7f801bf0b0c2e0517bcd3f",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949602217030613.jpg": {
+    "mtime": 1791292219.6891253,
+    "seen": 1791544468.4628763,
+    "ast_hash": "7d80f309e9a8f100bf8bcad0a90f1702",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949670936507349.jpg": {
+    "mtime": 1791292220.1466424,
+    "seen": 1791544468.4628785,
+    "ast_hash": "e54a0ce1e9e433bee96a0640880ccabe",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949739655984085.jpg": {
+    "mtime": 1791292220.6896596,
+    "seen": 1791544468.4628806,
+    "ast_hash": "da130d3f3a09be4eec8b2f666d8186fc",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753305557_5409949808375460821.jpg": {
+    "mtime": 1791292221.5376053,
+    "seen": 1791544468.4628825,
+    "ast_hash": "9e1528aea3c3551d51941475256fb28d",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753800129.png": {
+    "mtime": 1791292234.4997513,
+    "seen": 1791544468.462885,
+    "ast_hash": "3f7c616f5f8fa0fa2115ff3f37f8fdf0",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753800159.jpg": {
+    "mtime": 1791292233.4516485,
+    "seen": 1791544468.4628868,
+    "ast_hash": "fed25155fc9513f4b2f7652476a57fbc",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753800160.jpg": {
+    "mtime": 1791292216.8476584,
+    "seen": 1791544468.462889,
+    "ast_hash": "641e7efef0cd0e85d9bc66e3424288da",
+    "semantic_hash": ""
+  },
+  "ui-design/pinterest_798263102753800173.png": {
+    "mtime": 1791292216.6390176,
+    "seen": 1791544468.462891,
+    "ast_hash": "1fdfd1795c0acc5ab7644b4e5dee82fa",
+    "semantic_hash": ""
+  },
+  "app/src/main/java/com/click/bedtime/BedtimeDndManager.kt": {
+    "mtime": 1791546050.8873556,
+    "seen": 1791547258.4946592,
+    "ast_hash": "5e92f25140e92d5c6f8f97a485368478",
+    "semantic_hash": ""
+  },
+  "scripts/package_release_artifacts.ps1": {
+    "mtime": 1791547209.539932,
+    "seen": 1791547258.49516,
+    "ast_hash": "91351b9b05a35d3a7a62d20f6e773c30",
+    "semantic_hash": ""
+  }
+}

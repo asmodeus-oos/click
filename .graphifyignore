@@ -1,0 +1,9 @@
+# Exclude build output folders
+app/build/
+app/build/**
+build/
+build/**
+.gradle/
+.gradle/**
+node_modules/
+node_modules/**

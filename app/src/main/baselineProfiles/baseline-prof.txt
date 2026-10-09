@@ -1,0 +1,92 @@
+# Baseline Profile for Click (Clock App)
+# Synthesized for zero-jank startup, immediate tab-swipe responsiveness,
+# and lock-screen alarm firing efficiency under ART ahead-of-time (AOT) compilation.
+
+# Application & Single Activity Entry Points
+Lcom/click/ClickApp;
+Lcom/click/MainActivity;
+HSPLcom/click/MainActivity;->onCreate(Landroid/os/Bundle;)V
+
+# Navigation Shell & Horizontal Pager
+Lcom/click/nav/ClickNavHostKt;
+Lcom/click/nav/MainShellScreenKt;
+Lcom/click/nav/ClickDestination;
+Lcom/click/nav/ClickTab;
+Lcom/click/nav/NavPagerState;
+Lcom/click/nav/NavBarKt;
+Lcom/click/nav/ClickHeaderKt;
+Lcom/click/nav/ContextFabKt;
+
+# Design Tokens, Theming & Foundations (Zero Material)
+Lcom/click/ui/theme/ClickThemeKt;
+Lcom/click/ui/theme/ClickTokens;
+Lcom/click/ui/theme/ClickTokens$Motion;
+Lcom/click/ui/theme/ClickTokens$Typography;
+Lcom/click/ui/theme/ClickTokens$Space;
+Lcom/click/ui/theme/ClickTokens$Radius;
+Lcom/click/ui/theme/ClickColors;
+Lcom/click/ui/theme/ClickPalette;
+Lcom/click/ui/theme/ClickTextKt;
+Lcom/click/ui/theme/SunMoonToggleKt;
+Lcom/click/ui/theme/FxPrefs;
+
+# Core Tactile Primitives (Pinterest Design System)
+Lcom/click/ui/components/TactileCardKt;
+Lcom/click/ui/components/TactileCardVariant;
+Lcom/click/ui/components/ButtonInButtonKt;
+Lcom/click/ui/components/ClickButtonKt;
+Lcom/click/ui/components/ClickDiscButtonKt;
+Lcom/click/ui/components/TactileFabKt;
+Lcom/click/ui/components/TactileSwitchKt;
+Lcom/click/ui/components/ClickToggleKt;
+Lcom/click/ui/components/ClickSliderKt;
+Lcom/click/ui/components/ClickSegmentedKt;
+Lcom/click/ui/components/DotMatrixKt;
+Lcom/click/ui/components/WheelPickerKt;
+Lcom/click/ui/components/TactileChronoScrubberKt;
+
+# Icon Pipeline (Solar Linear 480 Design)
+Lcom/click/icon/SolarIcons;
+Lcom/click/icon/ClickIconKt;
+
+# Clock Screen & World Engine
+Lcom/click/ui/clock/ClockScreenKt;
+Lcom/click/ui/clock/ClockViewModel;
+Lcom/click/clock/ZoneMath;
+
+# Alarm Engine, Firing Surface & Customization
+Lcom/click/ui/alarm/AlarmScreenKt;
+Lcom/click/ui/alarm/AlarmDetailScreenKt;
+Lcom/click/ui/alarm/AlarmViewModel;
+Lcom/click/alarm/AlarmScheduler;
+Lcom/click/alarm/AlarmReceiver;
+Lcom/click/alarm/AlarmService;
+Lcom/click/alarm/FiringActivity;
+Lcom/click/alarm/ClickToneEngine;
+Lcom/click/alarm/RingtoneHelper;
+
+# Timer Engine & Circular Ring Dial
+Lcom/click/ui/timer/TimerScreenKt;
+Lcom/click/ui/timer/TimerViewModel;
+Lcom/click/ui/timer/TimerRingKt;
+Lcom/click/ui/timer/TimerLinearProgressKt;
+Lcom/click/timer/TimerScheduler;
+
+# Stopwatch Engine & Laps Bento List
+Lcom/click/ui/stopwatch/StopwatchScreenKt;
+Lcom/click/ui/stopwatch/StopwatchViewModel;
+Lcom/click/stopwatch/StopwatchMath;
+
+# Settings Shell & Permissions Center
+Lcom/click/ui/settings/SettingsScreenKt;
+Lcom/click/ui/settings/SettingsViewModel;
+Lcom/click/ui/settings/SettingsComponentsKt;
+Lcom/click/ui/permissions/PermissionsCenterScreenKt;
+
+# Data Layer (Room, DataStore, Coroutines)
+Lcom/click/data/db/ClickDatabase;
+Lcom/click/data/db/AlarmDao;
+Lcom/click/data/db/WorldCityDao;
+Lcom/click/data/db/TimerDao;
+Lcom/click/data/db/StopwatchDao;
+Lcom/click/data/settings/SettingsRepository;
